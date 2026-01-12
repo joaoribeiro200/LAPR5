@@ -1,0 +1,123 @@
+@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+
+title Level 3 - Process View: Update Operation Plan (Components) (US4.1.4)
+
+actor "Logistics Operator" as User #7ACFF5
+
+participant "SPA:\nOperation Plans Page" as PlansPage #7ACFF5
+participant "SPA:\nPlan Details Dialog" as DetailsDialog #7ACFF5
+participant "SPA:\nEdit Task Dialog" as EditDialog #7ACFF5
+
+participant ":operationPlansController" as Controller #7ACFF5
+participant ":operationPlanService" as Service #7ACFF5
+participant ":OperationPlanModel" as Model #7ACFF5
+participant "MongoDB" as Mongo #7ACFF5
+participant "Backend API\n(C#)" as BackendApi #7ACFF5
+
+== List and open plan ==
+User -> PlansPage : Open Operation Plans
+activate PlansPage #7ACFF5
+
+PlansPage -> Controller : GET /api/operationplans?filters
+activate Controller #7ACFF5
+ref over Controller : \t\tlevel 4
+
+Controller -> Service : queryPlans(filters)
+activate Service #7ACFF5
+
+Service -> Model : find(filter)
+activate Model #7ACFF5
+Model -> Mongo : Query plans
+activate Mongo #7ACFF5
+Mongo --> Model : Plans[]
+deactivate Mongo
+Model --> Service : plans
+deactivate Model
+
+Service --> Controller : plans
+deactivate Service
+Controller --> PlansPage : 200 OK + plans
+deactivate Controller
+
+User -> PlansPage : Click a plan row
+PlansPage -> DetailsDialog : open(plan)
+activate DetailsDialog #7ACFF5
+
+== Edit task ==
+User -> DetailsDialog : Click edit on task
+DetailsDialog -> EditDialog : open(task)
+activate EditDialog #7ACFF5
+
+User -> EditDialog : Update fields + provide reason
+
+EditDialog -> Controller : PUT /api/operationplans/{id}/tasks/{taskId}\n{ startTime, endTime, dockId, resources, reason }
+activate Controller #7ACFF5
+ref over Controller : \t\tlevel 4
+
+Controller -> Service : updateOperationTask(planId, taskId, payload)
+activate Service #7ACFF5
+
+Service -> Model : findOne({ id: planId })
+activate Model #7ACFF5
+Model -> Mongo : Query plan
+activate Mongo #7ACFF5
+Mongo --> Model : plan
+deactivate Mongo
+Model --> Service : plan
+deactivate Model
+
+Service -> Service : Validate time window\n(endTime >= startTime)
+
+Service -> Mongo : Check resource conflicts\n(other plans same day)
+activate Mongo #7ACFF5
+Mongo --> Service : Overlapping plans[]
+deactivate Mongo
+
+Service -> BackendApi : GET /vessel-visits/{vvnId}
+activate BackendApi #7ACFF5
+BackendApi --> Service : VVN arrival/departure times
+deactivate BackendApi
+
+Service -> Service : Validate task within VVN window
+
+alt Conflicts detected
+  Service --> Controller : conflicts[]
+  Controller --> EditDialog : 409 Conflict + conflicts
+  EditDialog --> User : Show conflict warning
+else No conflicts
+  Service -> Service : Append to changeLog\n{ timestamp, updatedBy, reason }
+  
+  Service -> Model : plan.save()
+  activate Model #7ACFF5
+  Model -> Mongo : UPDATE plan
+  activate Mongo #7ACFF5
+  Mongo --> Model : OK
+  deactivate Mongo
+  Model --> Service : updated plan
+  deactivate Model
+  
+  Service --> Controller : updated plan
+  Controller --> EditDialog : 200 OK + plan
+  EditDialog --> User : Success notification
+end
+
+deactivate Service
+deactivate Controller
+deactivate EditDialog
+deactivate DetailsDialog
+deactivate PlansPage
+
+note right of Service
+  **Validation Rules:**
+  - Task endTime >= startTime
+  - Task within VVN arrival/departure
+  - No resource conflicts
+  
+  **Change Log Entry:**
+  - Timestamp, updatedBy, reason
+  - Previous values, new values
+end note
+
+@enduml

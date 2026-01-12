@@ -1,0 +1,65 @@
+﻿@startuml
+!theme plain
+
+title Level 4 - Process View (Sequence Diagram): Search Vessel Type (US2.2.1)
+
+skinparam {
+    backgroundColor #FFFFFF
+    shadowing false
+    roundcorner 10
+    defaultFontSize 12
+    defaultFontName Arial
+}
+
+skinparam actor {
+    BackgroundColor #90CAF9
+    BorderColor #1976D2
+    BorderThickness 2
+}
+
+skinparam participant {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    BorderThickness 2
+}
+
+skinparam database {
+    BackgroundColor #C8E6C9
+    BorderColor #2E7D32
+    BorderThickness 2
+}
+
+skinparam sequence {
+    ArrowColor #01579B
+    ArrowThickness 2
+    LifeLineBorderColor #01579B
+    LifeLineBackgroundColor #E1F5FE
+}
+
+participant "VesselTypeService" as Service
+participant "VesselTypeRepository" as Repo
+database "DataBase" as DB
+
+--> Service : SearchVesselTypes(nameOrDescription)
+activate Service
+Service --> Repo: SearchVesselTypes(nameOrDescription)
+activate Repo
+alt nameOrDescription is NullOrWhitespace
+    Repo --> DB: SELECT * FROM VesselTypes (Query that returns all records)
+    activate DB
+    DB --> Repo: return all VesselTypes
+    deactivate DB
+    Repo --> Service: return all VesselTypes
+    Service --> Service : MapToDto(vesselTypes)
+    <-- Service : return List<VesselTypeResponseDto>
+else nameOrDescription is not NullOrWhitespace
+    Repo --> DB: SELECT QUERY WITH WHERE name LIKE \n%nameOrDescription% OR description LIKE %nameOrDescription%
+    activate DB
+    DB --> Repo : return matching VesselTypes
+    deactivate DB
+    Repo --> Service : return matching VesselTypes
+    Service --> Service : MapToDto(vesselTypes)
+    <-- Service : return List<VesselTypeResponseDto>
+end
+    
+@enduml

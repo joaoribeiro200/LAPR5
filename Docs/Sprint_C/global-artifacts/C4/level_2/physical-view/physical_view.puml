@@ -1,0 +1,41 @@
+﻿@startuml level_2_physical_view
+skinparam node {
+  BackgroundColor #7ACFF5
+  BorderColor black
+}
+
+skinparam component {
+  BackgroundColor #7ACFF5
+  BorderColor black
+}
+
+node "Client" as localhost {
+    component "<<component>>\nBrowser"
+}
+
+node "Frontend Server" as Frontend {
+  component "<<component>>\nFrontend"
+}
+
+node "Backend Server" as Backend {
+    component "<<component>>\nBackend (WebApi)"
+    component "<<component>>\nScheduling Service (Prolog)"
+}
+
+node "Middleware Server" as Middleware {
+    component "<<component>>\nOem.Node"
+}
+
+node "Database Server" as database {
+  component "<<component>>\nMicrosoft SQL Server"
+  component "<<component>>\nMongoDB"
+}
+
+localhost -- Frontend : HTTPS
+Frontend -- Backend : HTTPS
+Frontend -- Middleware : HTTPS
+Middleware -- Backend : HTTPS
+Middleware -- database : MongoDB Protocol
+Backend -- database : SQL Server Protocol
+
+@enduml

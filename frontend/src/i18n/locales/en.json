@@ -1,0 +1,1281 @@
+{
+  "app": {
+    "title": "Port Terminal Management",
+    "login": "Login",
+    "logout": "Logout",
+    "dashboard": "Dashboard",
+    "welcome": "Welcome, {{name}}"
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "vessels": "Vessels",
+    "staff": "Staff Members",
+    "port3d": "3D Port View",
+    "vesselTypes": "Vessel Types",
+    "vesselVisits": "Vessel Visits",
+    "vesselVisitExecutions": "Vessel Visit Executions",
+    "docks": "Docks",
+    "dockRebalancing": "Dock Rebalancing",
+    "storageAreas": "Storage Areas",
+    "representatives": "Representatives",
+    "organizations": "Organizations",
+    "qualifications": "Qualifications",
+    "staffMembers": "Staff Members",
+    "resources": "Resources",
+    "scheduling": "Scheduling",
+    "operationPlans": "Operation Plans",
+    "incidents": "Incidents",
+    "incidentTypes": "Incident Types",
+    "complementaryTaskCategories": "Task Categories",
+    "complementaryTasks": "Complementary Tasks",
+    "userManagement": "User Management",
+    "privacyPolicy": "Privacy Policy"
+  },
+  "incident": {
+    "title": "Incident Management",
+    "description": "Track and manage operational incidents and disruptions.",
+    "create": "Report Incident",
+    "edit": "Edit Incident",
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "Short summary of the incident",
+      "severity": "Severity",
+      "status": "Status",
+      "description": "Description",
+      "descriptionPlaceholder": "Detailed description...",
+      "startTime": "Start Time",
+      "endTime": "End Time (Resolution)"
+    },
+    "table": {
+      "status": "Status",
+      "severity": "Severity",
+      "title": "Title",
+      "time": "Time",
+      "duration": "Duration",
+      "reportedBy": "Reported By"
+    },
+    "filter": {
+      "status": "Status: All",
+      "severity": "Severity: All"
+    },
+    "severity": {
+      "Minor": "Minor",
+      "Major": "Major",
+      "Critical": "Critical"
+    },
+    "status": {
+      "Active": "Active",
+      "Resolved": "Resolved"
+    }
+  },
+  "complementaryTaskCategory": {
+    "title": "Complementary Task Categories",
+    "description": "Manage categories for non-cargo-related activities during vessel visits.",
+    "create": "Add Category",
+    "confirmDelete": "Are you sure you want to delete this category?",
+    "results": "Showing {{count}} category(ies)",
+    "noRecords": "No categories found.",
+    "searchPlaceholder": "Search by code, name or description...",
+    "dialog": {
+      "createTitle": "New Category",
+      "createDescription": "Create a new complementary task category.",
+      "editTitle": "Edit Category",
+      "editDescription": "Update the complementary task category details."
+    },
+    "sections": {
+      "basic": "Basic Information",
+      "operational": "Operational Details",
+      "status": "Status"
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Name",
+      "namePlaceholder": "e.g., Security Check, Hull Maintenance",
+      "description": "Description",
+      "descriptionPlaceholder": "Brief description of the task type or context...",
+      "categoryType": "Category Type",
+      "defaultDuration": "Default Duration (minutes)",
+      "expectedImpact": "Expected Impact",
+      "expectedImpactPlaceholder": "e.g., typically 1h delay",
+      "isActive": "Active",
+      "isActiveDescription": "Inactive categories will not be available for selection."
+    },
+    "table": {
+      "code": "Code",
+      "name": "Name",
+      "type": "Type",
+      "duration": "Default Duration",
+      "impact": "Expected Impact",
+      "status": "Status"
+    },
+    "filter": {
+      "categoryType": "Category Type",
+      "status": "Status"
+    },
+    "type": {
+      "SafetyAndSecurity": "Safety & Security",
+      "Maintenance": "Maintenance",
+      "CleaningAndHousekeeping": "Cleaning & Housekeeping",
+      "Other": "Other"
+    },
+    "validation": {
+      "codeFormat": "Code must follow the pattern CTC followed by 3 digits (e.g., CTC001)",
+      "durationPositive": "Duration must be a positive number"
+    },
+    "toast": {
+      "createSuccess": "✅ Category Created",
+      "createSuccessDesc": "The complementary task category has been created successfully.",
+      "updateSuccess": "✅ Category Updated",
+      "updateSuccessDesc": "The complementary task category has been updated successfully.",
+      "deleteSuccess": "✅ Category Deleted",
+      "deleteSuccessDesc": "The complementary task category has been deleted successfully."
+    }
+  },
+  "incidentType": {
+    "title": "Incident Types",
+    "description": "Manage the catalog of incident types for classification of operational disruptions.",
+    "create": "Add Incident Type",
+    "confirmDelete": "Are you sure you want to delete this incident type?",
+    "results": "Showing {{count}} incident type(s)",
+    "noRecords": "No incident types found.",
+    "searchPlaceholder": "Search by code, name or description...",
+    "viewFlat": "Flat View",
+    "viewHierarchy": "Hierarchy View",
+    "dialog": {
+      "createTitle": "New Incident Type",
+      "createDescription": "Create a new incident type for classification of operational disruptions.",
+      "editTitle": "Edit Incident Type",
+      "editDescription": "Update the incident type details."
+    },
+    "sections": {
+      "basic": "Basic Information",
+      "hierarchy": "Hierarchy",
+      "status": "Status"
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Name",
+      "namePlaceholder": "e.g., Fog, Crane Malfunction, Security Alert",
+      "description": "Description",
+      "descriptionPlaceholder": "Detailed description of this incident type...",
+      "severity": "Severity",
+      "parentType": "Parent Type",
+      "parentTypePlaceholder": "None (Top-level type)",
+      "parentTypeDescription": "Optional: Select a parent type to create a hierarchical structure (e.g., \"Fog\" under \"Environmental Conditions\")",
+      "isActive": "Active",
+      "isActiveDescription": "Inactive incident types will not be available for selection."
+    },
+    "table": {
+      "code": "Code",
+      "name": "Name",
+      "severity": "Severity",
+      "description": "Description",
+      "status": "Status"
+    },
+    "filter": {
+      "severity": "Severity",
+      "status": "Status"
+    },
+    "severity": {
+      "Minor": "Minor",
+      "Major": "Major",
+      "Critical": "Critical"
+    },
+    "validation": {
+      "codeFormat": "Code must follow the pattern T-INC followed by 3 digits (e.g., T-INC001)"
+    },
+    "toast": {
+      "createSuccess": "✅ Incident Type Created",
+      "createSuccessDesc": "The incident type has been created successfully.",
+      "updateSuccess": "✅ Incident Type Updated",
+      "updateSuccessDesc": "The incident type has been updated successfully.",
+      "deleteSuccess": "✅ Incident Type Deleted",
+      "deleteSuccessDesc": "The incident type has been deleted successfully."
+    }
+  },
+  "dashboard": {
+    "quickAccess": "Quick Access",
+    "stats": "Statistics",
+    "activeVessels": "Active Vessels",
+    "availableDocks": "Available Docks",
+    "warehouses": "Warehouses",
+    "port3dPreview": "3D Port Visualization",
+    "port3dSubtitle": "Interactive 3D view of the port",
+    "viewFullscreen": "Open in fullscreen"
+  },
+  "port3d": {
+    "description": "Interactive 3D visualization of the port terminal with docks, warehouses and vessels",
+    "overview": {
+      "title": "Port Overview",
+      "docks": "Docks",
+      "dock": "Dock",
+      "storageAreas": "Storage Areas",
+      "storageArea": "Storage Area",
+      "resources": "Resources",
+      "activeVessels": "Active Vessels"
+    },
+    "controls": {
+      "rotate": "Right-click to rotate",
+      "zoom": "Scroll to zoom",
+      "click": "Click on elements for info",
+      "info": "Press 'I' for info overlay"
+    },
+    "vessel": {
+      "title": "Vessel Visit #{{id}}",
+      "imo": "IMO",
+      "dock": "Dock",
+      "arrival": "Arrival",
+      "departure": "Departure",
+      "crew": "Crew",
+      "crewMembers": "{{count}} member",
+      "crewMembers_other": "{{count}} members",
+      "cargo": "Cargo",
+      "cargoManifests": "{{count}} manifest",
+      "cargoManifests_other": "{{count}} manifests",
+      "cargoOperations": "{{count}} cargo operation",
+      "cargoOperations_other": "{{count}} cargo operations",
+      "status": {
+        "Approved": "Approved",
+        "Pending": "Pending",
+        "Rejected": "Rejected"
+      },
+      "operationalStatus": {
+        "Waiting": "Waiting",
+        "Loading": "Loading",
+        "Unloading": "Unloading",
+        "Completed": "Completed"
+      },
+      "operationalStatusTooltip": {
+        "Waiting": "Vessel is waiting for operations to begin",
+        "Loading": "Vessel is actively loading cargo",
+        "Unloading": "Vessel is actively unloading cargo",
+        "Completed": "All operations completed"
+      },
+      "statusLegend": {
+        "title": "Vessel Status Legend",
+        "orange": "Orange - Waiting for operations",
+        "green": "Green - Loading cargo",
+        "blue": "Blue - Unloading cargo",
+        "gray": "Gray - Operations completed"
+      }
+    },
+    "dock": {
+      "status": "Status: {{status}}",
+      "stsCranes": "STS Cranes",
+      "count": "{{count}} STS Crane",
+      "count_other": "{{count}} STS Cranes",
+      "operations": "{{cranes}} crane(s) operational",
+      "description": "Dock facility for vessel berthing",
+      "stsCranesCount": "{{count}} STS Crane(s)"
+    },
+    "storageArea": {
+      "occupancy": "Occupancy: {{load}}/{{capacity}} {{unit}}",
+      "utilization": "{{percent}}% utilization",
+      "description": "Storage facility for cargo handling",
+      "status": {
+        "full": "Near Full",
+        "high": "High Occupancy",
+        "medium": "Medium Occupancy",
+        "low": "Low Occupancy"
+      }
+    },
+    "stsCrane": {
+      "title": "STS Crane {{index}}",
+      "subtitle": "Ship-to-Shore Crane",
+      "details": "Operational Ship-to-Shore Crane"
+    },
+    "selection": {
+      "selected": "Selected"
+    },
+    "infoOverlay": {
+      "title": "Element Information",
+      "restricted": "Restricted Data",
+      "status": "Status",
+      "eta": "ETA",
+      "etd": "ETD",
+      "operations": "Operations",
+      "hint": "Press 'I' to toggle this overlay",
+      "clickHint": "Click elsewhere to close",
+      "noSelection": "Select an element to view detailed information"
+    },
+    "loading": "Loading 3D port view..."
+  },
+  "forbidden": {
+    "title": "Access denied",
+    "message": "You do not have permission to view this page.",
+    "home": "Return to dashboard"
+  },
+  "language": {
+    "select_label": "Select language",
+    "en": "English",
+    "pt": "Português"
+  },
+  "vesselRecord": {
+    "title": "Vessel Record Management",
+    "description": "Monitor and manage all vessel records operations",
+    "add": "Register Vessel",
+    "searchPlaceholder": "Search by IMO number, name, or operator...",
+    "placeholders": {
+      "imo": "e.g. 123456",
+      "name": "Enter vessel name",
+      "owner": "Enter vessel owner",
+      "operator": "Enter vessel operator",
+      "length": "Length in meters",
+      "beam": "Beam in meters",
+      "draft": "Draft in meters"
+    },
+    "noRecords": "No vessel records found",
+    "editTitle": "Edit Vessel Record",
+    "createTitle": "Create Vessel Record",
+    "editDescription": "Update vessel record details",
+    "createDescription": "Enter details to register a new vessel record",
+    "selectTypePlaceholder": "Select a Vessel Type",
+    "searchTypePlaceholder": "Search by Id, name or description...",
+    "loadingTypes": "Loading types...",
+    "fields": {
+      "imo": "IMO Number (6 digits)",
+      "name": "Name",
+      "owner": "Vessel Owner",
+      "operator": "Vessel Operator",
+      "length": "Length (m)",
+      "beam": "Beam (m)",
+      "draft": "Draft (m)",
+      "type": "Vessel Type"
+    },
+    "table": {
+      "imo": "IMO Number",
+      "name": "Name",
+      "owner": "Vessel Owner",
+      "operator": "Vessel Operator",
+      "length": "Length (m)",
+      "beam": "Beam (m)",
+      "draft": "Draft (m)",
+      "type": "Vessel Type"
+    },
+    "legends": {
+      "dimensions": "Dimensions"
+    }
+  },
+  "vesselType": {
+    "title": "Vessel Type Management",
+    "description": "Monitor and manage all vessel type operations",
+    "add": "Register Vessel Type",
+    "searchPlaceholder": "Search by name or description...",
+    "create": "Create Type",
+    "createTitle": "Create Vessel Type",
+    "editTitle": "Edit Vessel Type",
+    "createDescription": "Enter details to register a new vessel type",
+    "editDescription": "Update vessel type details",
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "length": "Length (m)",
+      "beam": "Beam (m)",
+      "draft": "Draft (m)",
+      "rows": "Number of Rows",
+      "bays": "Number of Bays",
+      "tiers": "Number of Tiers",
+      "capacity": "Capacity (TEU)"
+    },
+    "placeholders": {
+      "name": "Enter type name",
+      "description": "Enter a short description",
+      "length": "Length in meters",
+      "beam": "Beam in meters",
+      "draft": "Draft in meters",
+      "rows": "e.g. 10",
+      "bays": "e.g. 20",
+      "tiers": "e.g. 5",
+      "capacity": "Capacity in TEU"
+    },
+    "noRecords": "No vessel types found",
+    "table": {
+      "name": "Name",
+      "description": "Description",
+      "capacity": "Capacity (TEU)",
+      "length": "Length (m)",
+      "beam": "Beam (m)",
+      "draft": "Draft (m)",
+      "configuration": "Configuration"
+    },
+    "legends": {
+      "dimensions": "Dimensions",
+      "cargoConfiguration": "Cargo Configuration"
+    }
+  },
+  "storageArea": {
+    "title": "Storage Area Management",
+    "description": "Monitor and manage all storage area operations",
+    "add": "Register Storage Area",
+    "searchPlaceholder": "Search by type or location...",
+    "noRecords": "No storage areas found",
+    "form": {
+      "createTitle": "Create Storage Area",
+      "editTitle": "Edit Storage Area",
+      "createDescription": "Enter details to register a new storage area",
+      "editDescription": "Update storage area details",
+      "sections": {
+        "basicInfo": "Basic Information",
+        "capacity": "Capacity",
+        "dockAssociation": "Dock Association"
+      },
+      "fields": {
+        "type": "Storage Area Type",
+        "location": "Location",
+        "maxCapacity": "Max Capacity (TEU)",
+        "currentOccupancy": "Current Occupancy (TEU)",
+        "servesAllDocks": "Serves All Docks",
+        "associatedDocksDistances": "Associated Docks & Distances",
+        "distance": "Distance (m)",
+        "3dPlacement": "3D Placement"
+      },
+      "buttons": {
+        "placeIn3D": "Place in 3D View"
+      },
+      "typeOptions": {
+        "yard": "Yard",
+        "warehouse": "Warehouse"
+      },
+      "placeholders": {
+        "location": "Enter storage area location"
+      },
+      "descriptions": {
+        "servesAllDocks": "If enabled, this storage area can serve all docks in the port",
+        "placedAt": "Placed at",
+        "notPlaced": "Not placed in 3D view yet"
+      },
+      "loadingDocks": "Loading docks...",
+      "allDocksSelected": "All docks selected",
+      "selectDocks": "Select associated docks",
+      "searchDocksPlaceholder": "Search docks...",
+      "noDocksFound": "No docks found."
+    },
+    "table": {
+      "type": "Type",
+      "location": "Location",
+      "maxCapacity": "Max Capacity (TEU)",
+      "currentOccupancy": "Current Occupancy (TEU)",
+      "occupancyRate": "Occupancy Rate",
+      "servesAllDocks": "Serves All Docks",
+      "associatedDocks": "Associated Docks",
+      "allDocks": "All Docks"
+    }
+  },
+  "staffMember": {
+    "title": "Staff Member Management",
+    "description": "Monitor and manage all staff member operations",
+    "add": "Register Staff Member",
+    "searchPlaceholder": "Search by id, name, status and qualifications...",
+    "noRecords": "No staff members found",
+    "form": {
+      "createTitle": "Create Staff Member",
+      "editTitle": "Edit Staff Member",
+      "createDescription": "Enter details to register a new staff member",
+      "editDescription": "Update staff member details",
+      "sections": {
+        "generalInfo": "General Info",
+        "workingTime": "Working Time",
+        "qualifications": "Qualifications"
+      },
+      "fields": {
+        "id": "Mecanographic Number (ID)",
+        "shortName": "Short Name",
+        "email": "Email",
+        "phone": "Phone Number",
+        "daysOfWeek": "Days of Week",
+        "startHour": "Start Hour",
+        "endHour": "End Hour"
+      },
+      "daysShort": {
+        "0": "Sunday",
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday"
+      },
+      "loadingQualifications": "Loading qualifications...",
+      "noQualificationsAvailable": "No qualifications available",
+      "selectQualification": "Select a Qualification",
+      "searchQualificationPlaceholder": "Search by code or name...",
+      "noQualificationFound": "No qualification found.",
+      "noQualificationsSelected": "No qualifications selected"
+    },
+    "table": {
+      "id": "ID",
+      "shortName": "Short Name",
+      "email": "Email",
+      "phone": "Phone",
+      "qualifications": "Qualifications",
+      "daysOfWeek": "Days of Week",
+      "workingHours": "Working Hours",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "days": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    },
+    "status": {
+      "available": "AVAILABLE",
+      "unavailable": "UNAVAILABLE"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    }
+  },
+  "qualification": {
+    "title": "Qualification Management",
+    "description": "Monitor and manage all qualification operations",
+    "add": "Register Qualification",
+    "searchPlaceholder": "Search by code or name...",
+    "noRecords": "No qualifications found",
+    "form": {
+      "createTitle": "Create Qualification",
+      "editTitle": "Edit Qualification",
+      "createDescription": "Enter details to register a new qualification",
+      "editDescription": "Update qualification details",
+      "fields": {
+        "code": "Code",
+        "name": "Name"
+      }
+    },
+    "table": {
+      "name": "Name",
+      "code": "Code",
+      "createdAt": "Created At",
+      "updatedAt": "Updated At"
+    }
+  },
+  "scheduling": {
+    "title": "Daily Scheduling",
+    "description": "Calculate and view the daily schedule for vessel operations",
+    "calculateButton": "Calculate Schedule",
+    "calculating": "Calculating...",
+    "form": {
+      "targetDate": "Target Date",
+      "selectDate": "Select date",
+      "algorithm": "Scheduling Algorithm",
+      "selectAlgorithm": "Select an algorithm",
+      "auto": "Auto - Automatically selects the best algorithm",
+      "heuristic": "Heuristic - Finds a good schedule efficiently",
+      "optimal": "Optimal - Finds the best possible schedule (slower)",
+      "genetic": "Genetic - Balances exploration with GA heuristics",
+      "multiCraneMode": "Multi-Crane Mode",
+      "multiCraneDescription": "Use 3-4 cranes per vessel for faster unloading (when available)"
+    },
+    "status": {
+      "success": "Schedule Calculated Successfully",
+      "statusLabel": "Scheduling Status",
+      "tasksGenerated": "Generated {{count}} scheduled task",
+      "tasksGenerated_other": "Generated {{count}} scheduled tasks",
+      "selectionReason": "Selection reason"
+    },
+    "algorithm": {
+      "auto": "Auto Selection",
+      "autoSelected": "Auto-Selected",
+      "optimal": "Optimal Algorithm",
+      "heuristic": "Heuristic Algorithm",
+      "genetic": "Genetic Algorithm",
+      "current": "Current Schedule",
+      "default": "Default Algorithm"
+    },
+    "mockData": {
+      "warning": "Mock Data Warning",
+      "message": "Some data are using fallback/mock values: <strong>{{sources}}</strong>",
+      "detail": "These resources may not have data in the database or the API returned empty results."
+    },
+    "tabs": {
+      "summary": "Summary Table",
+      "timeline": "Timeline View"
+    },
+    "timeline": {
+      "dockLabel": "Dock",
+      "craneLabel": "Crane",
+      "tooltip": "{{vessel}} at {{dock}}\nCrane: {{crane}} | Storage: {{storage}}\n{{start}} - {{end}}\nDuration: {{minutes}} minutes",
+      "noSchedules": "No schedules to display. Generate a schedule to see the timeline."
+    },
+    "table": {
+      "title": "Schedule Results - Summary Table",
+      "vesselId": "Vessel ID",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "duration": "Duration",
+      "dock": "Dock",
+      "crane": "Crane",
+      "storage": "Storage",
+      "staff": "Staff",
+      "noTasks": "No scheduled tasks found for this date"
+    },
+    "loading": "Calculating schedule...",
+    "error": {
+      "title": "Error Calculating Schedule",
+      "infeasible": "Schedule Not Feasible",
+      "infeasibleMessage": "The schedule could not be calculated due to constraints:",
+      "reasons": {
+        "resources": "Insufficient resources (cranes, equipment)",
+        "staff": "Lack of available staff members",
+        "conflicts": "Conflicting vessel schedules",
+        "capacity": "Port capacity limitations"
+      },
+      "reviewMessage": "Please review the vessel visits and resource availability for the selected date.",
+      "tryAgain": "Please try again later."
+    },
+    "empty": {
+      "title": "No schedule calculated yet",
+      "description": "Select a target date and click \"Calculate Schedule\" to generate the daily schedule"
+    }
+  },
+  "common": {
+    "saveChanges": "Save Changes",
+    "cancel": "Cancel",
+    "create": "Create",
+    "saving": "Saving...",
+    "yes": "Yes",
+    "no": "No",
+    "note": "Note",
+    "actions": "Actions",
+    "search": "Search...",
+    "filter": "Filter",
+    "all": "All",
+    "edit": "Edit",
+    "back": "Back",
+    "save": "Save",
+    "error": "An error occurred",
+    "clearFilters": "Clear Filters"
+  },
+  "vesselVisit": {
+    "title": "Vessel Visit Management",
+    "description": "Monitor and manage all vessel visit operations",
+    "add": "Register Vessel Visit",
+    "searchPlaceholder": "Search by vessel name or IMO...",
+    "noRecords": "No vessel visits found",
+    "editTitle": "Edit Vessel Visit",
+    "createTitle": "Register Vessel Visit",
+    "editDescription": "Update vessel visit details",
+    "createDescription": "Enter details to register a new vessel visit",
+    "fields": {
+      "vessel": "Vessel",
+      "port": "Port",
+      "arrivalDate": "Arrival Date",
+      "departureDate": "Departure Date",
+      "status": "Status",
+      "berth": "Berth",
+      "assignedDock": "Assigned Dock",
+      "crewMembers": "Crew Members",
+      "manifests": "Manifests"
+    },
+    "table": {
+      "vessel": "Vessel",
+      "imo": "IMO Number",
+      "eta": "ETA",
+      "etd": "ETD",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "SCHEDULED": "Scheduled",
+      "ARRIVED": "Arrived",
+      "DEPARTED": "Departed",
+      "CANCELLED": "Cancelled",
+      "COMPLETED": "Completed",
+      "IN_PROGRESS": "In Progress",
+      "PENDING": "Pending",
+      "InProgress": "In Progress",
+      "Submitted": "Submitted",
+      "Approved": "Approved",
+      "Rejected": "Rejected"
+    },
+    "actions": {
+      "manageCrew": "Manage Crew",
+      "manageManifests": "Manage Manifests",
+      "submit": "Submit for Review",
+      "review": "Review Visit"
+    },
+    "dialogs": {
+      "crewTitle": "Manage Crew Members",
+      "crewDescription": "Add or remove crew members for this visit",
+      "manifestTitle": "Manage Cargo Manifests",
+      "manifestDescription": "Upload and manage cargo manifests",
+      "decisionTitle": "Review Vessel Visit",
+      "decisionDescription": "Approve or reject this vessel visit",
+      "crewManagement": {
+        "title": "Add Crew Members",
+        "description": "Add crew members to vessel visit {{imo}}",
+        "newMember": "New Crew Member",
+        "currentMembers": "Current Crew Members",
+        "noMembers": "No crew members yet",
+        "addButton": "Add Member",
+        "close": "Close",
+        "fields": {
+          "name": "Name",
+          "namePlaceholder": "John Doe",
+          "citizenID": "Citizen ID",
+          "citizenIDPlaceholder": "ABC123456",
+          "nationality": "Nationality",
+          "nationalityPlaceholder": "USA"
+        },
+        "toast": {
+          "missingInfo": "Missing Information",
+          "fillFields": "Please fill in all crew member fields.",
+          "added": "✅ Crew member added",
+          "addedDesc": "{{name}} added successfully.",
+          "error": "❌ Error",
+          "failedToAdd": "Failed to add crew member."
+        }
+      },
+      "cargoManagement": {
+        "title": "Manage Cargo Manifests",
+        "description": "Add or remove cargo manifests for vessel visit {{imo}}",
+        "addNewManifest": "Add New Manifest",
+        "manifestType": "Manifest Type",
+        "containers": "Containers",
+        "addContainer": "Add Container",
+        "containerLabel": "Container {{number}}",
+        "addManifest": "Add Manifest",
+        "currentManifests": "Current Manifests ({{count}}/2)",
+        "noManifests": "No manifests yet",
+        "containerCount": "{{count}} container(s)",
+        "close": "Close",
+        "fields": {
+          "containerID": "Container ID",
+          "containerIDPlaceholder": "MSKU3881445",
+          "cargoType": "Cargo Type",
+          "cargoDescription": "Cargo Description",
+          "cargoDescriptionPlaceholder": "Electronics",
+          "bay": "Bay",
+          "row": "Row",
+          "tier": "Tier"
+        },
+        "toast": {
+          "missingInfo": "Missing Information",
+          "fillFields": "Please fill in all container fields.",
+          "manifestAdded": "✅ Manifest added",
+          "manifestAddedDesc": "{{type}} manifest added successfully.",
+          "manifestRemoved": "✅ Manifest removed",
+          "manifestRemovedDesc": "{{type}} manifest removed successfully.",
+          "error": "❌ Error",
+          "failedToAdd": "Failed to add manifest.",
+          "failedToRemove": "Failed to remove manifest."
+        }
+      },
+      "decision": {
+        "title": "Review Vessel Visit",
+        "description": "Approve or reject vessel visit {{imo}}",
+        "details": "Vessel Visit Details",
+        "imo": "IMO:",
+        "arrival": "Arrival:",
+        "departure": "Departure:",
+        "crewMembers": "Crew Members:",
+        "cargoManifests": "Cargo Manifests:",
+        "noCrewMembers": "No crew members yet",
+        "noManifests": "No manifests yet",
+        "containerCount": "{{count}} container(s)",
+        "approve": "Approve",
+        "reject": "Reject",
+        "assignDock": "Assign Dock",
+        "selectDock": "Select a Dock",
+        "searchDock": "Search by name or location...",
+        "loadingDocks": "Loading docks...",
+        "rejectionReason": "Rejection Reason",
+        "rejectionPlaceholder": "Provide a detailed reason for rejection (minimum 10 characters)...",
+        "back": "Back",
+        "confirmApproval": "Confirm Approval",
+        "confirmRejection": "Confirm Rejection",
+        "close": "Close",
+        "toast": {
+          "approved": "✅ Vessel visit approved",
+          "approvedDesc": "Vessel visit {{imo}} has been approved.",
+          "rejected": "✅ Vessel visit rejected",
+          "rejectedDesc": "Vessel visit {{imo}} has been rejected.",
+          "error": "❌ Error",
+          "failedToApprove": "Failed to approve vessel visit.",
+          "failedToReject": "Failed to reject vessel visit."
+        }
+      }
+    },
+    "crew": {
+      "title": "Crew Members",
+      "addMember": "Add Crew Member",
+      "memberLabel": "Crew Member {{number}}",
+      "noMembers": "No crew members added. Click \"Add Crew Member\" to add one.",
+      "fields": {
+        "name": "Name",
+        "namePlaceholder": "John Doe",
+        "citizenID": "Citizen ID",
+        "citizenIDPlaceholder": "123456789",
+        "nationality": "Nationality",
+        "nationalityPlaceholder": "USA"
+      }
+    },
+    "manifest": {
+      "title": "Cargo Manifests",
+      "addManifest": "Add Manifest",
+      "manifestLabel": "Manifest {{number}}",
+      "noManifests": "No cargo manifests added. Click \"Add Manifest\" to add one.",
+      "containers": "Containers",
+      "addContainer": "Add Container",
+      "containerLabel": "Container {{number}}",
+      "noContainers": "No containers added. Click \"Add Container\" to add one.",
+      "types": {
+        "loading": "Loading",
+        "unloading": "Unloading"
+      },
+      "cargoTypes": {
+        "general": "General",
+        "reefer": "Reefer",
+        "hazmat": "Hazmat",
+        "oversized": "Oversized",
+        "electronics": "Electronics",
+        "other": "Other"
+      },
+      "fields": {
+        "type": "Type",
+        "typePlaceholder": "Select type",
+        "containerID": "Container ID",
+        "containerIDPlaceholder": "MSKU3881445",
+        "cargoType": "Cargo Type",
+        "cargoTypePlaceholder": "Select cargo type",
+        "cargoDescription": "Cargo Description",
+        "cargoDescriptionPlaceholder": "Electronics",
+        "bay": "Bay",
+        "row": "Row",
+        "tier": "Tier"
+      }
+    }
+  },
+  "resource": {
+    "title": "Resource Management",
+    "description": "Manage port resources and equipment",
+    "add": "Add Resource",
+    "searchPlaceholder": "Search by name or type...",
+    "noRecords": "No resources found",
+    "editTitle": "Edit Resource",
+    "createTitle": "Add New Resource",
+    "editDescription": "Update resource details",
+    "createDescription": "Enter details for the new resource",
+    "fields": {
+      "name": "Name",
+      "type": "Type",
+      "status": "Status",
+      "capacity": "Capacity",
+      "location": "Location",
+      "containersPerTrip": "Containers Per Trip",
+      "averageSpeed": "Average Speed (km/h)",
+      "containersPerHour": "Containers Per Hour",
+      "capacityDescription": "Capacity Description",
+      "kind": "Kind",
+      "code": "Code",
+      "description": "Description",
+      "assignedArea": "Assigned Area",
+      "setupTime": "Setup Time (min)",
+      "qualifications": "Qualifications",
+      "operationalCapacity": "Operational Capacity"
+    },
+    "table": {
+      "name": "Name",
+      "type": "Type",
+      "status": "Status",
+      "capacity": "Capacity",
+      "location": "Location",
+      "actions": "Actions",
+      "kind": "Kind",
+      "code": "Code",
+      "description": "Description",
+      "assignedArea": "Assigned Area",
+      "setupTime": "Setup Time (min)",
+      "qualifications": "Qualifications",
+      "operationalCapacity": "Operational Capacity"
+    },
+    "status": {
+      "AVAILABLE": "Available",
+      "IN_USE": "In Use",
+      "MAINTENANCE": "Maintenance",
+      "DECOMMISSIONED": "Decommissioned"
+    },
+    "types": {
+      "CRANE": "Crane",
+      "FORKLIFT": "Forklift",
+      "TRUCK": "Truck",
+      "TUG": "Tug Boat",
+      "PILOT_BOAT": "Pilot Boat"
+    },
+    "form": {
+      "sections": {
+        "generalInfo": "General Info",
+        "resourceType": "Resource Type",
+        "requiredQualifications": "Required Qualifications"
+      },
+      "kindPlaceholder": "Select a resource kind"
+    },
+    "kinds": {
+      "Crane_Fixed": "Fixed Crane",
+      "Crane_Mobile": "Mobile Crane",
+      "Truck": "Truck",
+      "Other": "Other"
+    },
+    "statusLabels": {
+      "Active": "Active",
+      "Inactive": "Inactive",
+      "UnderMaintenance": "Under Maintenance"
+    },
+    "actions": {
+      "changeStatus": "Change Status",
+      "openMenu": "Open menu"
+    }
+  },
+  "userManagement": {
+    "title": "User Management",
+    "description": "Manage system users and assign internal roles",
+    "add": "Register User",
+    "searchPlaceholder": "Search by email, name, or role...",
+    "noRecords": "No users found",
+    "tryAdjusting": "Try adjusting your search criteria",
+    "table": {
+      "email": "Email",
+      "name": "Name",
+      "role": "Role",
+      "status": "Status",
+      "lastLogin": "Last Login",
+      "actions": "Actions",
+      "never": "Never"
+    },
+    "roles": {
+      "NoPermission": "No Permission",
+      "Administrator": "Administrator",
+      "PortAuthorityOfficer": "Port Authority Officer",
+      "LogisticsOperator": "Logistics Operator",
+      "ShippingAgent": "Shipping Agent"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "actions": {
+      "manage": "Manage",
+      "cancelActivation": "Cancel Activation",
+      "updateRole": "Update Role",
+      "registerUser": "Register User",
+      "updating": "Updating...",
+      "registering": "Registering..."
+    },
+    "dialog": {
+      "createTitle": "Register New User",
+      "editTitle": "Update User Role",
+      "createDescription": "Register a new user and assign their role. An activation email will be sent automatically.",
+      "editDescription": "Update the internal role for this user",
+      "userInfo": "User Information",
+      "currentRole": "Current Role",
+      "createdAt": "Created At",
+      "activationNote": "An activation email will be sent to the user email address with instructions to complete their account setup.",
+      "confirmCancel": "Are you sure you want to cancel the registration for {{email}}? This will delete the user and any pending activation tokens."
+    },
+    "form": {
+      "email": "Email Address",
+      "emailPlaceholder": "user@example.com",
+      "name": "Full Name",
+      "namePlaceholder": "John Doe",
+      "updateRole": "Update Role",
+      "assignRole": "Assign Role",
+      "selectRole": "Select a role"
+    },
+    "toast": {
+      "userRegisteredTitle": "✅ User Registered",
+      "userRegisteredDesc": "{{email}} has been registered. An activation email has been sent.",
+      "roleUpdatedTitle": "✅ Role Updated",
+      "roleUpdatedDesc": "{{email}} role has been updated to {{role}}.",
+      "activationCancelledTitle": "✅ Activation Cancelled",
+      "activationCancelledDesc": "Registration for {{email}} has been cancelled."
+    }
+  },
+  "dock": {
+    "title": "Dock Management",
+    "description": "Monitor and manage all docks operations",
+    "add": "Register Dock",
+    "searchPlaceholder": "Search by name, terminal, or berth...",
+    "noRecords": "No docks found",
+    "editTitle": "Edit Dock",
+    "createTitle": "Create Dock",
+    "editDescription": "Update dock details",
+    "createDescription": "Enter details to register a new dock",
+    "sections": {
+      "location": "Location",
+      "specifications": "Specifications",
+      "allowedVesselTypes": "Allowed Vessel Types"
+    },
+    "fields": {
+      "name": "Name",
+      "terminal": "Terminal",
+      "berth": "Berth",
+      "x": "X Coordinate",
+      "y": "Y Coordinate",
+      "z": "Z Coordinate",
+      "rotation": "Rotation (rad)",
+      "length": "Length (m)",
+      "depth": "Depth (m)",
+      "maxDraft": "Max Draft (m)",
+      "numberOfSTSCranes": "Number Of STS Cranes"
+    },
+    "table": {
+      "name": "Name",
+      "location": "Location",
+      "length": "Length (m)",
+      "depth": "Depth (m)",
+      "maxDraft": "Max Draft (m)",
+      "numberOfSTSCranes": "Number of STS Cranes",
+      "allowedVesselTypes": "Allowed Vessel Types"
+    },
+    "vesselTypes": {
+      "loading": "Loading vessel types...",
+      "allSelected": "All vessel types selected",
+      "select": "Select vessel types",
+      "searchPlaceholder": "Search vessel types...",
+      "noFound": "No vessel types found."
+    },
+    "placement": {
+      "title": "3D Position",
+      "hint": "Click to place the dock in the 3D view",
+      "positionSet": "Position set: X={{x}}m, Y={{y}}m, Z={{z}}m, R={{r}}°",
+      "place": "Place in 3D View",
+      "edit": "Edit Position",
+      "manualEntry": "Manual coordinate entry"
+    }
+  },
+  "placement": {
+    "title": "Place {{type}} in 3D View",
+    "types": {
+      "dock": "Dock",
+      "warehouse": "Warehouse",
+      "yard": "Container Yard"
+    },
+    "hint": {
+      "dock": "Click on the green edge areas to place the dock",
+      "storage": "Click inside the platform to place (avoiding roads)"
+    },
+    "controls": {
+      "title": "Controls",
+      "rotate": "Right-click + drag to rotate view",
+      "zoom": "Scroll to zoom",
+      "place": "Click to place object",
+      "delete": "Delete/Backspace to remove",
+      "rotateKey": "R to toggle rotate mode"
+    },
+    "position": "Position",
+    "rotation": "Rotation",
+    "legend": "Legend",
+    "legend.dockZone": "Dock placement zone",
+    "legend.platform": "Port platform",
+    "legend.roads": "Roads (no-build zone)",
+    "restart": "Restart Placement",
+    "confirm": "Confirm Position"
+  },
+  "vve": {
+    "title": "Vessel Visit Executions",
+    "create": "Create VVE",
+    "edit": "Edit VVE",
+    "selectVvn": "Select Vessel Visit Notification",
+    "noApprovedVvns": "No approved vessel visits available for execution.",
+    "noRecords": "No vessel visit executions found.",
+    "results": "Showing {{count}} vessel visit execution(s)",
+    "resultsCount": "{{count}} result(s) found",
+    "filtering": "Applying filters...",
+    "filterByVessel": "Filter by vessel (IMO)",
+    "fromDate": "From date",
+    "toDate": "To date",
+    "tableView": "Table",
+    "timelineView": "Timeline",
+    "timeTracking": "Time Tracking",
+    "timeTrackingHelp": "Record times as events occur: arrival → berthing → unberthing → departure",
+    "dockDiscrepancy": "Dock Assignment Discrepancy Detected",
+    "dockDifferentFromPlanned": "Warning: Different from planned dock {{planned}}. Will create discrepancy note.",
+    "fields": {
+      "id": "VVE ID",
+      "vvnId": "VVN Reference",
+      "vesselIdentifier": "Vessel (IMO)",
+      "actualArrivalTime": "Actual Arrival",
+      "berthingTime": "Berthing Time",
+      "berthingTimeHelp": "When vessel actually berthed at dock",
+      "unberthingTime": "Unberthing Time",
+      "actualDepartureTime": "Actual Departure",
+      "estimatedArrival": "Estimated Arrival",
+      "estimatedDeparture": "Estimated Departure",
+      "assignedDockId": "Assigned Dock",
+      "actualUsedDockId": "Actual Dock Used",
+      "actualUsedDockIdHelp": "Dock actually used during berthing",
+      "selectDock": "Select a dock...",
+      "noDock": "No dock assigned",
+      "dock": "Dock",
+      "status": "Status",
+      "createdBy": "Created By",
+      "createdAt": "Created At",
+      "notes": "Notes"
+    },
+    "status": {
+      "InProgress": "In Progress",
+      "Completed": "Completed",
+      "Cancelled": "Cancelled"
+    },
+    "metrics": {
+      "turnaround": "Turnaround",
+      "turnaroundTooltip": "Total time from arrival to departure",
+      "waitingForBerthing": "Waiting",
+      "waitingForBerthingTooltip": "Time waiting for berthing (arrival to berthing)",
+      "berthOccupancy": "Berth Time",
+      "berthOccupancyTooltip": "Time occupying the berth (berthing to unberthing)",
+      "arrivalDelay": "Arrival Δ",
+      "departureDelay": "Departure Δ",
+      "arrival": "Arrival",
+      "departure": "Departure",
+      "onTime": "On time",
+      "arrivedLate": "Arrived late",
+      "arrivedEarly": "Arrived early",
+      "departedLate": "Departed late",
+      "departedEarly": "Departed early",
+      "arrivedLateBy": "Arrived late by {{time}}",
+      "arrivedEarlyBy": "Arrived early by {{time}}",
+      "departedLateBy": "Departed late by {{time}}",
+      "departedEarlyBy": "Departed early by {{time}}"
+    }
+  },
+  "operationPlan": {
+    "title": "Operation Plans",
+    "description": "Search and review scheduled operation plans for vessel visits",
+    "noRecords": "No operation plans found",
+    "results": "Showing {{count}} operation plan(s)",
+    "filters": {
+      "title": "Filters",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "vessel": "Vessel",
+      "vesselPlaceholder": "Search by vessel ID...",
+      "status": "Status",
+      "clear": "Clear"
+    },
+    "table": {
+      "targetDate": "Target Date",
+      "vessels": "Vessels",
+      "docks": "Docks",
+      "timeWindow": "Time Window",
+      "status": "Status",
+      "algorithm": "Algorithm",
+      "tasks": "Tasks"
+    },
+    "status": {
+      "Draft": "Draft",
+      "Approved": "Approved",
+      "InProgress": "In Progress",
+      "Completed": "Completed",
+      "Cancelled": "Cancelled"
+    },
+    "details": {
+      "createdBy": "Created By",
+      "createdAt": "Created At",
+      "notes": "Notes"
+    },
+    "task": {
+      "sequence": "#",
+      "vessel": "Vessel",
+      "operation": "Operation",
+      "location": "Location",
+      "timeWindow": "Time Window",
+      "resources": "Resources"
+    },
+    "detailsDialog": {
+      "title": "Operation Plan Details"
+    },
+    "noTasks": "No tasks in this plan",
+    "tabs": {
+      "tasks": "Tasks",
+      "history": "Change History",
+      "existing": "Existing Plans",
+      "missing": "Missing Plans"
+    },
+    "edit": {
+      "taskTitle": "Edit Task",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "timeWindow": "Time Window",
+      "location": "Location / Dock",
+      "selectDock": "Select a dock",
+      "resources": "Assigned Resources",
+      "addCrane": "Add Crane",
+      "selectCrane": "Select a crane",
+      "addTruck": "Add Truck",
+      "selectTruck": "Select a truck",
+      "addOther": "Add Other Equipment",
+      "selectEquipment": "Select equipment",
+      "remarks": "Remarks",
+      "remarksPlaceholder": "Optional notes about this task...",
+      "changeReason": "Reason for Change",
+      "changeReasonPlaceholder": "e.g., Crane malfunction, schedule adjustment...",
+      "changeReasonHelp": "This will be recorded in the change history for audit purposes.",
+      "conflictTitle": "Resource Conflicts Detected",
+      "success": "Operation plan updated successfully",
+      "error": "Failed to update operation plan",
+      "taskSuccess": "Task updated successfully",
+      "taskError": "Failed to update task"
+    },
+    "history": {
+      "date": "Date",
+      "user": "User",
+      "changes": "Changes",
+      "reason": "Reason",
+      "empty": "No changes have been made to this plan yet"
+    },
+    "missingPlans": {
+      "title": "Missing Plans",
+      "description": "VVNs without an associated Operation Plan",
+      "selectDate": "Select Date",
+      "selectAlgorithm": "Select Algorithm",
+      "regenerate": "Regenerate Plans",
+      "noMissing": "All VVNs have Operation Plans",
+      "allCovered": "All {{count}} approved VVN(s) for this date have associated operation plans.",
+      "found": "Found {{count}} VVN(s) without Operation Plan",
+      "algorithms": {
+        "auto": "Auto (Best)",
+        "heuristic": "Heuristic (Fast)",
+        "genetic": "Genetic (Optimal)",
+        "optimal": "Optimal (Exhaustive)"
+      },
+      "stats": {
+        "totalVvns": "Total VVNs",
+        "withPlan": "With Plan",
+        "withoutPlan": "Missing Plan"
+      },
+      "table": {
+        "vvnId": "VVN ID",
+        "vessel": "Vessel (IMO)",
+        "arrival": "Est. Arrival",
+        "departure": "Est. Departure",
+        "dock": "Assigned Dock",
+        "status": "Status"
+      }
+    },
+    "regeneration": {
+      "confirmTitle": "Confirm Regeneration",
+      "confirmMessage": "This will overwrite {{count}} existing plan(s) for {{date}}. This action cannot be undone.",
+      "warning": "⚠️ All existing plans for this day will be replaced",
+      "regenerating": "Regenerating...",
+      "confirmButton": "Yes, Regenerate",
+      "success": "Successfully regenerated {{count}} plan(s)",
+      "metadata": {
+        "algorithm": "Algorithm Used",
+        "regeneratedBy": "Regenerated By",
+        "regeneratedAt": "Regenerated At",
+        "overwrittenCount": "Plans Overwritten"
+      },
+      "details": {
+        "date": "Date",
+        "algorithm": "Algorithm",
+        "existingPlans": "Existing Plans"
+      }
+    }
+  }
+}

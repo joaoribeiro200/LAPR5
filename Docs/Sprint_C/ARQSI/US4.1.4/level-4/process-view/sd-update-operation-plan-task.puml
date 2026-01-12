@@ -1,0 +1,92 @@
+@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+
+title Level 4 - Sequence: Update Operation Plan Task (US4.1.4)
+
+participant ":operationPlansController" as Controller #7ACFF5
+participant ":operationPlanService" as Service #7ACFF5
+participant ":OperationPlanModel" as Model #7ACFF5
+participant "MongoDB" as Mongo #7ACFF5
+participant "Backend API\n(C#)" as Api #7ACFF5
+
+== Update Task ==
+-> Controller : PUT /api/operationplans/{planId}/tasks/{taskId}\n{ startTime, endTime, dockId, resources, reason }
+activate Controller #7ACFF5
+
+Controller -> Service : updateOperationTask(planId, taskId, payload)
+activate Service #7ACFF5
+
+Service -> Model : findOne({ id: planId })
+activate Model #7ACFF5
+Model -> Mongo : Query plan by ID
+activate Mongo #7ACFF5
+Mongo --> Model : Plan document
+deactivate Mongo
+Model --> Service : plan
+deactivate Model
+
+alt Plan not found
+    Service --> Controller : Throw not found error
+    Controller --> : 404 Not Found
+else Plan found
+    Service -> Service : Find task in plan.tasks
+    
+    alt Task not found
+        Service --> Controller : Throw not found error
+        Controller --> : 404 Not Found
+    else Task found
+        Service -> Service : Validate time window\n(endTime >= startTime)
+        
+        Service -> Mongo : Find overlapping plans\n(same resources, same day)
+        activate Mongo #7ACFF5
+        Mongo --> Service : Overlapping plans[]
+        deactivate Mongo
+        
+        Service -> Api : GET /vessel-visits/{vvnId}
+        activate Api #7ACFF5
+        Api --> Service : VVN arrival/departure times
+        deactivate Api
+        
+        Service -> Service : Validate task within VVN window
+        
+        alt Conflicts detected
+            Service --> Controller : Return conflicts list
+            Controller --> : 409 Conflict + conflicts[]
+        else No conflicts
+            Service -> Service : Update task fields
+            
+            Service -> Service : Append to changeLog\n{ timestamp, updatedBy, reason, changes }
+            
+            Service -> Model : plan.save()
+            activate Model #7ACFF5
+            Model -> Mongo : UPDATE Plan
+            activate Mongo #7ACFF5
+            Mongo --> Model : Success
+            deactivate Mongo
+            Model --> Service : Updated plan
+            deactivate Model
+            
+            Service --> Controller : Updated plan
+            Controller --> : 200 OK + Plan
+        end
+    end
+end
+
+deactivate Service
+deactivate Controller
+
+note right of Service
+  **Validation Rules:**
+  - Task endTime >= startTime
+  - Task within VVN arrival/departure window
+  - No resource conflicts with other plans
+  
+  **Change Log Entry:**
+  - Timestamp of change
+  - User who made the change
+  - Reason provided
+  - Fields that changed
+end note
+
+@enduml

@@ -1,0 +1,92 @@
+﻿@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+
+title Level 4 - Sequence: Search & List Operation Plans (US4.1.3)
+
+participant ":operationPlansController" as Controller #7ACFF5
+participant ":operationPlanService" as Service #7ACFF5
+participant ":OperationPlanModel" as Model #7ACFF5
+participant "MongoDB" as DB #7ACFF5
+
+== Query Plans with Filters ==
+-> Controller : GET /api/operationplans\n?startDate&endDate&vesselId&sortBy&sortOrder
+activate Controller #7ACFF5
+
+Controller -> Service : queryOperationPlans(queryParams)
+activate Service #7ACFF5
+
+Service -> Service : Build filter from query params
+
+alt Date range provided
+    Service -> Service : filter.targetDate = {\n  $gte: startDate,\n  $lt: endDate\n}
+end
+
+alt Vessel search provided
+    Service -> Service : filter['tasks.vesselExternalId'] = {\n  $regex: vesselId, $options: 'i'\n}
+end
+
+alt Status filter provided
+    Service -> Service : filter.status = status
+end
+
+Service -> Service : Determine sort order:\nsortDirection = sortOrder === 'asc' ? 1 : -1
+
+Service -> Model : find(filter).sort({ [sortBy]: sortDirection })
+activate Model #7ACFF5
+
+Model -> DB : Execute query
+activate DB #7ACFF5
+DB --> Model : Plans[]
+deactivate DB
+
+Model --> Service : Plans
+deactivate Model
+
+Service --> Controller : Plans[]
+deactivate Service
+
+Controller --> : 200 OK + plans[]
+deactivate Controller
+
+== Get Single Plan Details ==
+-> Controller : GET /api/operationplans/{id}
+activate Controller #7ACFF5
+
+Controller -> Service : getOperationPlanById(id)
+activate Service #7ACFF5
+
+Service -> Model : findOne({ id })
+activate Model #7ACFF5
+
+Model -> DB : Query by ID
+activate DB #7ACFF5
+DB --> Model : Plan document
+deactivate DB
+
+Model --> Service : plan
+deactivate Model
+
+alt Plan not found
+    Service --> Controller : Throw not found error
+    Controller --> : 404 Not Found
+else Plan found
+    Service --> Controller : Plan with full details
+    Controller --> : 200 OK + plan
+end
+
+deactivate Service
+deactivate Controller
+
+note right of Service
+  **Available Filters:**
+  - startDate, endDate: Date range
+  - vesselId: Vessel search (regex)
+  - status: Plan status
+  
+  **Sort Options:**
+  - targetDate, status, algorithm
+  - sortOrder: asc/desc
+end note
+
+@enduml

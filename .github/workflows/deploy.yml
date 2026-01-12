@@ -1,0 +1,155 @@
+name: Build, Test and Deploy
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+  schedule:
+    # Configurable schedule (e.g., nightly at 2 AM UTC)
+    - cron: '0 2 * * *'
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install SWI-Prolog (for potential tests)
+      run: |
+        sudo apt-add-repository ppa:swi-prolog/stable -y
+        sudo apt-get update
+        sudo apt-get install swi-prolog -y
+
+    - name: Restore dependencies
+      run: dotnet restore Backend/LEI-SEM5-PI-2025-26-3DE-02.sln
+
+    - name: Build Backend
+      run: dotnet build Backend/LEI-SEM5-PI-2025-26-3DE-02.sln --no-restore --configuration Release
+
+    - name: Test Backend
+      run: dotnet test Backend/LEI-SEM5-PI-2025-26-3DE-02.sln --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=test_results.trx"
+
+    - name: Upload Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: Backend/**/TestResults/*.trx
+
+    - name: Build Frontend
+      working-directory: ./frontend
+      run: |
+        npm ci
+        npm run build
+
+    - name: Publish Backend
+      run: |
+        dotnet publish Backend/WebApi/WebApi.csproj -c Release -o publish/backend/WebApi
+        mkdir -p publish/backend/SchedulingService
+        cp -r Backend/PrologSchedulingService/* publish/backend/SchedulingService/
+
+    - name: Publish Frontend
+      run: |
+        mkdir -p publish/frontend
+        cp -r frontend/dist/* publish/frontend/
+
+    - name: Copy Scripts
+      run: |
+        cp -r Scripts publish/Scripts
+
+    - name: Archive production artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: deploy-artifacts
+        path: publish
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    
+    steps:
+    - name: Download artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: deploy-artifacts
+        path: publish
+
+    - name: Deploy to VM via SSH
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.VM_HOST }}
+        username: ${{ secrets.VM_USERNAME }}
+        key: ${{ secrets.VM_SSH_KEY }}
+        script: |
+          # Create deployment directory
+          mkdir -p ~/lei-sem5-pi-deploy
+          
+          # Clean previous artifacts (optional, but good for clean state)
+          rm -rf ~/lei-sem5-pi-deploy/*
+          
+    - name: Copy artifacts to VM
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.VM_HOST }}
+        username: ${{ secrets.VM_USERNAME }}
+        key: ${{ secrets.VM_SSH_KEY }}
+        source: "publish/*"
+        target: "~/lei-sem5-pi-deploy"
+        strip_components: 1
+
+    - name: Execute deployment script
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.VM_HOST }}
+        username: ${{ secrets.VM_USERNAME }}
+        key: ${{ secrets.VM_SSH_KEY }}
+        script: |
+          chmod +x ~/lei-sem5-pi-deploy/Scripts/deploy.sh
+          # Run the deploy script
+          # Note: deploy.sh expects to be run from Scripts/ or needs to know where publish is.
+          # Our deploy.sh uses: PUBLISH_ROOT="$(cd "$(dirname "$0")/.." && pwd)/publish/backend"
+          # If we copy 'publish' content to '~/lei-sem5-pi-deploy', then:
+          # ~/lei-sem5-pi-deploy/Scripts/deploy.sh
+          # dirname is ~/lei-sem5-pi-deploy/Scripts
+          # .. is ~/lei-sem5-pi-deploy
+          # PUBLISH_ROOT becomes ~/lei-sem5-pi-deploy/publish/backend
+          # But we copied 'publish/backend' to '~/lei-sem5-pi-deploy/backend' (because of strip_components: 1 if we copied publish/*)
+          # Wait, scp source "publish/*" to target "~/lei-sem5-pi-deploy"
+          # This puts 'backend', 'frontend', 'Scripts' inside '~/lei-sem5-pi-deploy'.
+          # So structure is:
+          # ~/lei-sem5-pi-deploy/backend/
+          # ~/lei-sem5-pi-deploy/frontend/
+          # ~/lei-sem5-pi-deploy/Scripts/
+          
+          # deploy.sh expects:
+          # PUBLISH_ROOT="$(cd "$(dirname "$0")/.." && pwd)/publish/backend"
+          # This resolves to ~/lei-sem5-pi-deploy/publish/backend
+          # But we have ~/lei-sem5-pi-deploy/backend
+          
+          # So we need to adjust the structure or the script.
+          # Let's move things to match what deploy.sh expects.
+          
+          mkdir -p ~/lei-sem5-pi-deploy/publish
+          mv ~/lei-sem5-pi-deploy/backend ~/lei-sem5-pi-deploy/publish/
+          mv ~/lei-sem5-pi-deploy/frontend ~/lei-sem5-pi-deploy/publish/
+          
+          # Now structure is:
+          # ~/lei-sem5-pi-deploy/Scripts/
+          # ~/lei-sem5-pi-deploy/publish/backend/
+          # ~/lei-sem5-pi-deploy/publish/frontend/
+          
+          # Now run deploy
+          sudo ~/lei-sem5-pi-deploy/Scripts/deploy.sh

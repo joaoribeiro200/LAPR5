@@ -1,0 +1,248 @@
+﻿@startuml
+!theme plain
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+title Level 4 - Implementation View: Resource Management Module (US2.2.12)
+
+package "Domain.Resource" {
+    class Resource {
+        - Id : ResourceId
+        - Code : ResourceCode
+        - Description : string
+        - Kind : ResourceKind
+        - OperationalCapacity : OperationalCapacity
+        - AssignedArea : string?
+        - Status : ResourceStatus
+        - SetupTime : SetupTime
+        - RequiredQualificationCodes : List<string>
+        - CreatedAt : DateTime
+        - UpdatedAt : DateTime
+        --
+        + Resource(code, description, kind, capacity, area, setupTime, qualifications)
+        + ChangeDescription(description) : void
+        + ChangeKind(kind) : void
+        + ChangeOperationalCapacity(capacity) : void
+        + ChangeAssignedArea(area) : void
+        + ChangeStatus(status) : void
+        + Deactivate() : void
+        + Activate() : void
+        + SetUnderMaintenance() : void
+        + ChangeSetupTime(setupTime) : void
+        + ChangeRequiredQualifications(codes) : void
+        + AddRequiredQualification(code) : void
+        + RemoveRequiredQualification(code) : void
+    }
+
+    class ResourceId {
+        - Value : int
+        --
+        + ResourceId(value)
+        + AsInt() : int
+    }
+
+    class ResourceCode {
+        - Value : string
+        --
+        + ResourceCode(value)
+        + Validate() : void
+    }
+
+    enum ResourceStatus {
+        Active
+        Inactive
+        UnderMaintenance
+    }
+
+    enum ResourceKind {
+        Crane_Fixed
+        Crane_Mobile
+        Truck
+        Other
+    }
+
+    abstract class OperationalCapacity {
+        + GetDescription() : string
+        + ToString() : string
+    }
+
+    class CraneCapacity {
+        + ContainersPerHour : int
+        --
+        + CraneCapacity(containersPerHour)
+        + GetDescription() : string
+    }
+
+    class TruckCapacity {
+        + ContainersPerTrip : int
+        + AverageSpeedKmPerHour : int
+        --
+        + TruckCapacity(containersPerTrip, averageSpeed)
+        + GetDescription() : string
+    }
+
+    class GenericCapacity {
+        + Description : string
+        --
+        + GenericCapacity(description)
+        + GetDescription() : string
+    }
+
+    class SetupTime {
+        + Minutes : int
+        --
+        + SetupTime(minutes)
+        + ToMinutes() : int
+        + ToHours() : double
+        + ToTimeSpan() : TimeSpan
+        + ToFormattedString() : string
+    }
+}
+
+package "Application.Resource.Dtos" {
+    class CreateResourceDto {
+        + Code : string
+        + Description : string
+        + Kind : ResourceKind
+        + AssignedArea : string?
+        + SetupTimeMinutes : int
+        + RequiredQualificationCodes : List<string>?
+        + ContainersPerHour : int? (for Crane)
+        + ContainersPerTrip : int? (for Truck)
+        + AverageSpeedKmPerHour : int? (for Truck)
+        + CapacityDescription : string? (for Other)
+    }
+
+    class UpdateResourceDto {
+        + Description : string
+        + Kind : ResourceKind
+        + AssignedArea : string?
+        + SetupTimeMinutes : int
+        + RequiredQualificationCodes : List<string>?
+        + ContainersPerHour : int? (for Crane)
+        + ContainersPerTrip : int? (for Truck)
+        + AverageSpeedKmPerHour : int? (for Truck)
+        + CapacityDescription : string? (for Other)
+    }
+
+    class UpdateResourceStatusDto {
+        + Status : ResourceStatus
+    }
+
+    class ResourceDto {
+        + Id : int
+        + Code : string
+        + Description : string
+        + Kind : ResourceKind
+        + OperationalCapacityDescription : string
+        + AssignedArea : string?
+        + Status : ResourceStatus
+        + SetupTimeMinutes : int
+        + RequiredQualificationCodes : List<string>
+    }
+}
+
+package "Domain.Resource.Repositories" {
+    interface IResourceRepository {
+        + AddAsync(resource) : Task<Resource>
+        + GetByIdAsync(id) : Task<Resource?>
+        + FindAllAsync(filter) : Task<List<Resource>>
+        + ExistsAsync(code) : Task<bool>
+    }
+
+    class ResourceFilter {
+        + Code : string?
+        + Description : string?
+        + Kind : ResourceKind?
+        + Status : ResourceStatus?
+        + AssignedArea : string?
+    }
+}
+
+package "Application.Resource.Services" {
+    class ResourceService {
+        - _resourceRepository : IResourceRepository
+        - _unitOfWork : IUnitOfWork
+        --
+        + GetAllResources() : Task<List<ResourceDto>>
+        + GetResourceById(id) : Task<ResourceDto>
+        + SearchResources(code?, desc?, kind?, status?, area?) : Task<List<ResourceDto>>
+        + CreateResource(dto) : Task<ResourceDto>
+        + UpdateResource(id, dto) : Task<ResourceDto>
+        + UpdateResourceStatus(id, dto) : Task
+        - CreateOperationalCapacity(dto) : OperationalCapacity
+        - MapToDto(resource) : ResourceDto
+    }
+
+    interface IResourceService {
+        + GetAllResources() : Task<List<ResourceDto>>
+        + GetResourceById(id) : Task<ResourceDto>
+        + CreateResource(dto) : Task<ResourceDto>
+        + UpdateResource(id, dto) : Task<ResourceDto>
+        + UpdateResourceStatus(id, dto) : Task
+    }
+}
+
+package "Infrastructure.Resource" {
+    class ResourceRepository {
+        - _context : ApplicationDbContext
+        --
+        + AddAsync(resource) : Task<Resource>
+        + GetByIdAsync(id) : Task<Resource?>
+        + FindAllAsync(filter) : Task<List<Resource>>
+        + ExistsAsync(code) : Task<bool>
+    }
+
+    class UnitOfWork {
+        - _context : ApplicationDbContext
+        --
+        + CommitAsync() : Task<int>
+    }
+
+    class ApplicationDbContext {
+        + Resources : DbSet<Resource>
+        --
+        + SaveChangesAsync() : Task<int>
+        + OnModelCreating(modelBuilder) : void
+    }
+}
+
+package "WebApi.Controllers" {
+    class ResourceController {
+        - _resourceService : IResourceService
+        --
+        + GetAllResources() : Task<ActionResult<List<ResourceDto>>>
+        + GetResourceById(id) : Task<ActionResult<ResourceDto>>
+        + SearchResources(params) : Task<ActionResult<List<ResourceDto>>>
+        + CreateResource(dto) : Task<ActionResult<ResourceDto>>
+        + UpdateResource(id, dto) : Task<ActionResult<ResourceDto>>
+        + UpdateResourceStatus(id, dto) : Task<IActionResult>
+    }
+}
+
+ResourceController --> IResourceService
+IResourceService <|.. ResourceService
+ResourceService --> IResourceRepository
+ResourceService --> UnitOfWork
+ResourceRepository ..|> IResourceRepository
+ResourceRepository --> ApplicationDbContext
+UnitOfWork --> ApplicationDbContext
+
+Resource --> ResourceId
+Resource --> ResourceCode
+Resource --> ResourceStatus
+Resource --> ResourceKind
+Resource --> OperationalCapacity
+Resource --> SetupTime
+
+OperationalCapacity <|-- CraneCapacity
+OperationalCapacity <|-- TruckCapacity
+OperationalCapacity <|-- GenericCapacity
+
+ResourceService --> CreateResourceDto
+ResourceService --> UpdateResourceDto
+ResourceService --> ResourceDto
+
+@enduml
+

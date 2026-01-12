@@ -1,0 +1,43 @@
+﻿@startuml
+!theme plain
+skinparam backgroundColor white
+skinparam shadowing false
+
+title Level 3 - Process View: Update Resource Status (US2.2.12)
+
+actor "Port Manager" as Manager
+participant "ResourceController" as Controller
+participant "ResourceService" as Service
+participant "ResourceRepository" as Repo
+participant "UnitOfWork" as UoW
+participant "Resource" as Resource
+
+Manager -> Controller : PATCH /api/resources/{id}/status\nUpdateResourceStatusDto
+activate Controller
+
+Controller -> Service : UpdateResourceStatus(id, dto)
+activate Service
+
+Service -> Repo : GetByIdAsync(new ResourceId(id))
+Repo --> Service : resource
+
+alt Resource not found
+    Service -> Service : throw NotFoundHttpException
+end
+
+Service -> Resource : ChangeStatus(dto.Status)
+activate Resource
+Resource -> Resource : Status = dto.Status
+Resource -> Resource : UpdatedAt = DateTime.UtcNow
+Resource --> Service : void
+deactivate Resource
+
+Service -> UoW : CommitAsync()
+Service --> Controller : void
+deactivate Service
+
+Controller --> Manager : 204 No Content
+deactivate Controller
+
+@enduml
+

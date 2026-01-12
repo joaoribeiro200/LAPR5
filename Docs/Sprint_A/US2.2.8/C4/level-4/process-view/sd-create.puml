@@ -1,0 +1,135 @@
+﻿@startuml
+!theme plain
+
+title Level 4 - Process View (Sequence Diagram): Create Vessel Visit Notification (US2.2.8)
+
+skinparam {
+    backgroundColor #FFFFFF
+    shadowing false
+    roundcorner 10
+    defaultFontSize 12
+    defaultFontName Arial
+}
+
+skinparam participant {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    BorderThickness 2
+}
+
+skinparam sequence {
+    ArrowColor #01579B
+    ArrowThickness 2
+}
+
+actor "Shipping Agent" as Agent
+participant "VesselVisitController" as Controller
+participant "VesselVisitService" as Service
+participant "VesselRecordRepository" as VesselRepo
+participant "VesselVisitRepository" as Repo
+participant "UnitOfWork" as UoW
+participant "Database" as DB
+participant "VesselVisit" as VV
+participant "CargoManifest" as CM
+participant "Container" as C
+participant "ContainerID" as CID
+
+Agent -> Controller : POST /api/vessel-visits\nCreateVesselVisitDto
+activate Controller
+
+Controller -> Service : Create(dto, createdBy)
+activate Service
+
+Service -> Service : dto.Validate()
+
+Service -> VesselRepo : GetByIdAsync(new Imo(dto.ImoNumber))
+VesselRepo -> DB : SELECT * FROM VesselRecords WHERE Imo = ?
+DB --> VesselRepo : VesselRecord
+VesselRepo --> Service : vessel
+
+alt Vessel not found
+    Service -> Service : throw NotFoundHttpException\n("Vessel with IMO not found")
+end
+
+Service -> VV : new VesselVisit(dto.ImoNumber, dto.EstimatedArrival,\ndto.EstimatedDeparture, createdBy)
+activate VV
+
+VV -> VV : Validate dates
+alt Invalid Dates
+    VV -> VV : throw ArgumentException\n("Estimated departure must be after estimated arrival")
+end
+
+VV -> VV : Status = InProgress
+VV -> VV : CreatedAt = DateTime.UtcNow
+VV --> Service : vesselVisit
+deactivate VV
+
+loop for each manifestDto in dto.CargoManifests
+    Service -> CM : new CargoManifest(manifestDto.ManifestType)
+    activate CM
+    
+    loop for each containerDto in manifestDto.Containers
+        Service -> CID : new ContainerID(containerDto.ContainerID)
+        activate CID
+        CID -> CID : ValidateISO6346()
+        alt Invalid Container ID
+            CID -> CID : throw ArgumentException
+        end
+        CID --> Service : containerID
+        deactivate CID
+        
+        Service -> C : new Container(containerID, cargoDescription,\ncargoType, bay, row, tier)
+        activate C
+        C -> C : Validate position (bay, row, tier > 0)
+        C --> Service : container
+        deactivate C
+        
+        Service -> CM : AddContainer(container)
+        CM -> CM : Check for duplicates
+        alt Duplicate Container ID
+            CM -> CM : throw InvalidOperationException
+        end
+    end
+    
+    CM --> Service : manifest
+    deactivate CM
+    
+    Service -> VV : AddCargoManifest(manifest)
+    activate VV
+    VV -> VV : Check manifest count < 2
+    VV -> VV : Check duplicate manifest type
+    alt Duplicate Manifest Type
+        VV -> VV : throw InvalidOperationException
+    end
+    VV -> VV : UpdatedAt = DateTime.UtcNow
+    deactivate VV
+end
+
+loop for each crewDto in dto.CrewMembers
+    Service -> VV : AddCrewMember(name, new CitizenID(citizenID), nationality)
+    activate VV
+    VV -> VV : EnsureCanBeModified()
+    VV -> VV : Check if member already exists
+    VV -> VV : UpdatedAt = DateTime.UtcNow
+    deactivate VV
+end
+
+Service -> Repo : AddAsync(vesselVisit)
+Repo -> DB : INSERT INTO VesselVisits, CargoManifests, Containers, CrewMembers
+DB --> Repo : Success
+Repo --> Service : savedVesselVisit
+
+Service -> UoW : CommitAsync()
+UoW -> DB : COMMIT TRANSACTION
+DB --> UoW : Success
+UoW --> Service : void
+
+Service -> Service : MapToDto(savedVesselVisit)
+Service --> Controller : VesselVisitDto
+deactivate Service
+
+Controller --> Agent : 201 Created\nVesselVisitDto
+deactivate Controller
+
+@enduml
+

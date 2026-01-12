@@ -1,0 +1,83 @@
+﻿@startuml
+!theme plain
+
+title Level 4 - Process View (Sequence Diagram): Submit Vessel Visit Notification (US2.2.8)
+
+skinparam {
+    backgroundColor #FFFFFF
+    shadowing false
+    roundcorner 10
+    defaultFontSize 12
+    defaultFontName Arial
+}
+
+skinparam participant {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    BorderThickness 2
+}
+
+skinparam sequence {
+    ArrowColor #01579B
+    ArrowThickness 2
+}
+
+actor "Shipping Agent" as Agent
+participant "VesselVisitController" as Controller
+participant "VesselVisitService" as Service
+participant "VesselVisitRepository" as Repo
+participant "UnitOfWork" as UoW
+participant "Database" as DB
+participant "VesselVisit" as VV
+
+Agent -> Controller : POST /api/vessel-visits/{id}/submit
+activate Controller
+
+Controller -> Service : Submit(id)
+activate Service
+
+Service -> Repo : GetByIdAsync(new VesselVisitId(id))
+Repo -> DB : SELECT * FROM VesselVisits WHERE Id = ?\nINCLUDE CargoManifests, Containers, CrewMembers
+DB --> Repo : VesselVisit entity with related data
+Repo --> Service : vesselVisit
+
+alt Vessel Visit not found
+    Service -> Service : throw NotFoundHttpException\n("Vessel visit not found")
+else Vessel Visit found
+    Service -> VV : Submit()
+    activate VV
+    
+    VV -> VV : Check Status == InProgress
+    alt Status != InProgress
+        VV -> VV : throw InvalidOperationException\n("Only vessel visits in progress can be submitted")
+    end
+    
+    VV -> VV : RequiresCrewInfo()
+    VV -> VV : Check if any cargo manifest has hazardous cargo
+    
+    alt Has Hazmat and no Crew
+        VV -> VV : throw InvalidOperationException\n("Crew information required for hazardous cargo")
+    end
+    
+    VV -> VV : Status = Submitted
+    VV -> VV : UpdatedAt = DateTime.UtcNow
+    
+    VV --> Service : void
+    deactivate VV
+    
+    Service -> UoW : CommitAsync()
+    UoW -> DB : UPDATE VesselVisits SET Status = ?, UpdatedAt = ? WHERE Id = ?
+    UoW -> DB : COMMIT TRANSACTION
+    DB --> UoW : Success
+    UoW --> Service : void
+    
+    Service -> Service : MapToDto(vesselVisit)
+    Service --> Controller : VesselVisitDto
+    deactivate Service
+    
+    Controller --> Agent : 200 OK\nVesselVisitDto
+    deactivate Controller
+end
+
+@enduml
+

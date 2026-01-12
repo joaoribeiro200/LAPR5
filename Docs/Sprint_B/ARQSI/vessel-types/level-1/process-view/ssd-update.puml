@@ -1,0 +1,21 @@
+﻿@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+
+title Level 1 - Process View: Update Vessel Type
+
+actor "Port Authority Officer" as User #7ACFF5
+participant "Port Management\nSystem" as System #7ACFF5
+
+User -> System : Update Vessel Type with new vessel type details (name, description, capacity, dimensions,\n and measurements)
+activate System #7ACFF5
+
+alt Success
+    System --> User : Confirmation message\n(Vessel Type updated)
+else Validation Error
+    System --> User : Error message\n(cannot update with invalid data)
+end
+
+deactivate System
+@enduml
+

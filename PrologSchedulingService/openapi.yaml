@@ -1,0 +1,384 @@
+openapi: 3.0.3
+info:
+  title: Planning & Scheduling Module API
+  description: |
+    RESTful API for computing heuristic and optimal vessel loading/unloading schedules.
+  version: 1.0.0
+  contact:
+    name: Intercontinental Team
+servers:
+  - url: http://localhost:5182
+    description: Local development server
+paths:
+  /schedule:
+    post:
+      summary: Get current daily schedule
+      operationId: getCurrentSchedule
+      tags:
+        - Scheduling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - date
+              properties:
+                date:
+                  type: string
+                  format: date
+                  description: Target date for scheduling (YYYY-MM-DD)
+                  example: "2025-11-25"
+                multiCrane:
+                  type: boolean
+                  description: Enable multi-crane mode (allocate 3-4 cranes per vessel if available for faster unloading)
+                  default: false
+                  example: true
+      responses:
+        '200':
+          description: Schedule retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /schedule/heuristic:
+    post:
+      summary: Compute heuristic daily schedule
+      operationId: computeHeuristicSchedule
+      tags:
+        - Scheduling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - date
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2025-11-25"
+                multiCrane:
+                  type: boolean
+                  description: Enable multi-crane mode (allocate 3-4 cranes per vessel if available for faster unloading)
+                  default: false
+                  example: true
+      responses:
+        '200':
+          description: Heuristic schedule computed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /schedule/optimal:
+    post:
+      summary: Compute optimal daily schedule (permutation)
+      operationId: computeOptimalSchedule
+      tags:
+        - Scheduling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - date
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2025-11-25"
+                multiCrane:
+                  type: boolean
+                  description: Enable multi-crane mode (allocate 3-4 cranes per vessel if available for faster unloading)
+                  default: false
+                  example: true
+      responses:
+        '200':
+          description: Optimal schedule computed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /schedule/genetic:
+    post:
+      summary: Compute schedule using genetic algorithm
+      description: Uses a genetic algorithm to find a good schedule. Best for large instances.
+      operationId: computeGeneticSchedule
+      tags:
+        - Scheduling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - date
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2025-11-25"
+                multiCrane:
+                  type: boolean
+                  description: Enable multi-crane mode (allocate 3-4 cranes per vessel if available for faster unloading)
+                  default: false
+                  example: true
+      responses:
+        '200':
+          description: Genetic schedule computed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /schedule/auto:
+    post:
+      summary: Automatically select and compute the best algorithm
+      description: |
+        US 4.3.2: Automatically selects the most suitable scheduling algorithm based on problem size.
+        - Optimal: for small instances (≤ 6 vessels)
+        - Heuristic: for medium instances (7-20 vessels)
+        - Genetic: for large instances (> 20 vessels)
+        
+        The response includes `selectedAlgorithm` and `selectionReason` for traceability.
+      operationId: computeAutoSchedule
+      tags:
+        - Scheduling
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - date
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2025-11-25"
+                multiCrane:
+                  type: boolean
+                  description: Enable multi-crane mode (allocate 3-4 cranes per vessel if available for faster unloading)
+                  default: false
+                  example: true
+      responses:
+        '200':
+          description: Schedule computed successfully with automatically selected algorithm
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutoScheduleResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /health:
+    get:
+      summary: Health check
+      operationId: healthCheck
+      tags:
+        - Health
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "ok"
+                  service:
+                    type: string
+                    example: "Planning & Scheduling Module"
+                  version:
+                    type: string
+                    example: "1.0"
+
+components:
+  schemas:
+    ScheduledOperation:
+      type: object
+      required:
+        - vesselId
+        - start
+        - end
+        - dock
+        - crane
+        - staff
+        - storageArea
+      properties:
+        vesselId:
+          type: string
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
+        dock:
+          type: string
+        crane:
+          oneOf:
+            - type: string
+              description: Single crane ID
+              example: "CR-101"
+            - type: array
+              description: Multiple crane IDs (when multi-crane mode is enabled)
+              items:
+                type: string
+              example: [ "CR-101", "CR-102", "CR-103" ]
+        staff:
+          type: array
+          items:
+            type: string
+        storageArea:
+          type: string
+        warning:
+          oneOf:
+            - type: string
+            - type: "null"
+
+    ScheduleResponse:
+      type: object
+      required:
+        - status
+        - message
+        - result
+      properties:
+        status:
+          type: string
+          enum: [ok, error, warning]
+        message:
+          type: string
+        result:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduledOperation'
+        mockData:
+          type: boolean
+        mockSources:
+          type: array
+          items:
+            type: string
+
+    AutoScheduleResponse:
+      type: object
+      description: Response from the auto-select endpoint, includes algorithm selection info
+      required:
+        - status
+        - message
+        - result
+        - selectedAlgorithm
+        - selectionReason
+      properties:
+        status:
+          type: string
+          enum: [ok, error, warning]
+        message:
+          type: string
+        result:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScheduledOperation'
+        mockData:
+          type: boolean
+        mockSources:
+          type: array
+          items:
+            type: string
+        selectedAlgorithm:
+          type: string
+          enum: [optimal, heuristic, genetic]
+          description: The algorithm that was automatically selected based on problem size
+          example: "heuristic"
+        selectionReason:
+          type: string
+          description: Explanation of why this algorithm was selected
+          example: "Medium instance (10 vessels, between 6-20): heuristic provides good balance of speed and quality"
+
+    ErrorResponse:
+      type: object
+      required:
+        - status
+        - message
+      properties:
+        status:
+          type: string
+          enum: [error]
+        message:
+          type: string
+
+tags:
+  - name: Scheduling
+    description: Vessel scheduling operations
+  - name: Health
+    description: Service health monitoring

@@ -1,0 +1,87 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title Level 3 - Process View: Update Qualification (US2.2.13)
+
+skinparam {
+    backgroundColor #FFFFFF
+    shadowing false
+    roundcorner 10
+    defaultFontSize 12
+    defaultFontName Arial
+}
+
+skinparam actor {
+    BackgroundColor #90CAF9
+    BorderColor #1976D2
+    BorderThickness 2
+}
+
+skinparam participant {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    BorderThickness 2
+}
+
+skinparam database {
+    BackgroundColor #C8E6C9
+    BorderColor #2E7D32
+    BorderThickness 2
+}
+
+skinparam sequence {
+    ArrowColor #01579B
+    ArrowThickness 2
+    LifeLineBorderColor #01579B
+    LifeLineBackgroundColor #E1F5FE
+}
+
+actor "Logistics\nOperator" as Operator
+participant ":QualificationsController" as Controller
+participant ":QualificationService" as Service
+participant ":QualificationRepository" as Repository
+participant ":Qualification" as Domain
+
+Operator -> Controller : PUT /api/qualifications/{id}\n(UpdateQualificationDto)
+activate Controller
+
+Controller -> Controller : Validate id == dto.Id
+
+Controller -> Service : UpdateQualificationAsync(dto)
+activate Service
+
+Service -> Repository : GetByIdAsync(id)
+Repository --> Service : qualification
+
+alt Qualification not found
+    Service -> Service : throw QualificationNotFoundException(id)
+end
+
+Service -> Service : Validate(code, name)
+
+alt Code changed
+    Service -> Repository : CodeExistsAsync(newCode)
+    Repository --> Service : false
+    
+    alt New code already exists
+        Service -> Service : throw QualificationAlreadyExistsException(code)
+    end
+end
+
+Service -> Domain : Update(code, name)
+activate Domain
+Domain -> Domain : Validate(code, name)
+Domain -> Domain : Update properties
+Domain -> Domain : UpdatedAt = DateTime.UtcNow
+Domain --> Service : void
+deactivate Domain
+
+Service -> Repository : UpdateAsync(qualification)
+
+Service --> Controller : qualification
+deactivate Service
+
+Controller --> Operator : 200 OK\n(Qualification)
+deactivate Controller
+
+@enduml

@@ -1,0 +1,128 @@
+@startuml
+!theme plain
+
+title Level 4 - Implementation View: Qualification Management Module (US2.2.13)
+
+skinparam {
+    backgroundColor #FFFFFF
+    shadowing false
+    roundcorner 10
+    defaultFontSize 12
+    defaultFontName Arial
+    classAttributeIconSize 0
+}
+
+skinparam package {
+    BackgroundColor #E1F5FE
+    BorderColor #01579B
+    BorderThickness 2
+}
+
+skinparam class {
+    BackgroundColor #FFF9C4
+    BorderColor #F57F17
+    BorderThickness 2
+}
+
+package "Domain.Staff" {
+    class Qualification {
+        - Id : Guid
+        - Code : string
+        - Name : string
+        - CreatedAt : DateTime
+        - UpdatedAt : DateTime
+        --
+        + Qualification(code, name)
+        + Update(code, name) : void
+        - Validate(code, name) : void
+    }
+
+    class QualificationNotFoundException {
+        + QualificationNotFoundException(id)
+        + Message : string
+    }
+
+    class QualificationAlreadyExistsException {
+        + QualificationAlreadyExistsException(code)
+        + Message : string
+    }
+
+    interface IQualificationRepository {
+        + GetByIdAsync(id) : Task<Qualification?>
+        + GetByCodeAsync(code) : Task<Qualification?>
+        + SearchAsync(code?, name?) : Task<List<Qualification>>
+        + AddAsync(qualification) : Task
+        + UpdateAsync(qualification) : Task
+        + CodeExistsAsync(code) : Task<bool>
+    }
+}
+
+package "Application.Staff.Dtos" {
+    class CreateQualificationDto {
+        + Code : string
+        + Name : string
+    }
+
+    class UpdateQualificationDto {
+        + Id : Guid
+        + Code : string
+        + Name : string
+    }
+}
+
+package "Application.Staff" {
+    class QualificationService {
+        - _repo : IQualificationRepository
+        --
+        + QualificationService(repo)
+        + CreateQualificationAsync(dto) : Task<Qualification>
+        + UpdateQualificationAsync(dto) : Task<Qualification>
+        + SearchQualificationsAsync(code?, name?) : Task<List<Qualification>>
+    }
+}
+
+package "Infrastructure.Staff" {
+    class QualificationRepository {
+        - _context : ApplicationDbContext
+        --
+        + QualificationRepository(context)
+        + GetByIdAsync(id) : Task<Qualification?>
+        + GetByCodeAsync(code) : Task<Qualification?>
+        + SearchAsync(code?, name?) : Task<List<Qualification>>
+        + AddAsync(qualification) : Task
+        + UpdateAsync(qualification) : Task
+        + CodeExistsAsync(code) : Task<bool>
+    }
+
+    class ApplicationDbContext {
+        + Qualifications : DbSet<Qualification>
+        --
+        + SaveChangesAsync() : Task<int>
+        + OnModelCreating(modelBuilder) : void
+    }
+}
+
+package "WebApi.Controllers" {
+    class QualificationsController {
+        - _service : QualificationService
+        --
+        + QualificationsController(service)
+        + Create(dto) : Task<IActionResult>
+        + Update(id, dto) : Task<IActionResult>
+        + Search(code?, name?) : Task<ActionResult<List<Qualification>>>
+        + GetById(id) : Task<ActionResult<Qualification>>
+    }
+}
+
+QualificationsController --> QualificationService
+QualificationService --> IQualificationRepository
+QualificationRepository ..|> IQualificationRepository
+QualificationRepository --> ApplicationDbContext
+
+QualificationService --> CreateQualificationDto
+QualificationService --> UpdateQualificationDto
+QualificationService --> Qualification
+QualificationService --> QualificationNotFoundException
+QualificationService --> QualificationAlreadyExistsException
+
+@enduml

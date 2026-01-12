@@ -1,0 +1,21 @@
+﻿@startuml
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+
+title Level 1 - Process View: Create Vessel Type
+
+actor "Port Authority Officer" as officer #7ACFF5
+participant "Port Management\nSystem" as System #7ACFF5
+
+officer -> System : Create Vessel Type with vessel type details (name, description, capacity, dimensions,\n and measurements)
+activate System #7ACFF5
+
+alt Success
+    System --> officer : Confirmation message (Vessel Type created)
+else Validation Error
+    System --> officer : Error message (invalid data)
+end
+
+deactivate System
+
+@enduml

@@ -1,0 +1,1009 @@
+{
+  "app": {
+    "title": "Gestão de Terminal Portuário",
+    "login": "Iniciar sessão",
+    "logout": "Terminar sessão",
+    "dashboard": "Painel",
+    "welcome": "Bem-vindo, {{name}}"
+  },
+  "menu": {
+    "dashboard": "Painel",
+    "vessels": "Embarcações",
+    "staff": "Funcionários",
+    "storage": "Áreas de Armazenamento",
+    "port3d": "Vista 3D do Porto",
+    "vesselTypes": "Tipos de Embarcações",
+    "vesselVisits": "Visitas de Embarcações",
+    "vesselVisitExecutions": "Execuções de Visitas",
+    "docks": "Docas",
+    "dockRebalancing": "Rebalanceamento de Docas",
+    "storageAreas": "Áreas de Armazenamento",
+    "representatives": "Representantes",
+    "organizations": "Organizações",
+    "qualifications": "Qualificações",
+    "staffMembers": "Membros da Equipa",
+    "resources": "Recursos",
+    "scheduling": "Agendamento",
+    "operationPlans": "Planos de Operação",
+    "incidents": "Incidentes",
+    "incidentTypes": "Tipos de Incidentes",
+    "complementaryTaskCategories": "Categorias de Tarefas",
+    "complementaryTasks": "Tarefas Complementares",
+    "userManagement": "Gestão de Utilizadores",
+    "privacyPolicy": "Política de Privacidade"
+  },
+  "incident": {
+    "title": "Gestão de Incidentes",
+    "description": "Acompanhar e gerir incidentes operacionais e interrupções.",
+    "create": "Reportar Incidente",
+    "edit": "Editar Incidente",
+    "form": {
+      "title": "Título",
+      "titlePlaceholder": "Breve resumo do incidente",
+      "severity": "Gravidade",
+      "status": "Estado",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Descrição detalhada...",
+      "startTime": "Hora de Início",
+      "endTime": "Hora de Fim (Resolução)",
+      "incidentType": "Tipo de Incidente",
+      "affectedVVEs": "VVEs Afetadas",
+      "selectVVEs": "Selecionar VVEs...",
+      "noVVEsFound": "Nenhuma VVE encontrada."
+    },
+    "table": {
+      "status": "Estado",
+      "severity": "Gravidade",
+      "title": "Título",
+      "time": "Hora",
+      "duration": "Duração",
+      "reportedBy": "Reportado Por"
+    },
+    "types": {
+      "general": "Geral",
+      "safety": "Segurança (Safety)",
+      "security": "Segurança (Security)",
+      "equipment": "Falha de Equipamento",
+      "vessel": "Problema com Embarcação",
+      "pollution": "Poluição / Ambiental"
+    },
+    "filter": {
+      "status": "Estado: Todos",
+      "severity": "Gravidade: Todas"
+    },
+    "severity": {
+      "Minor": "Menor",
+      "Major": "Major",
+      "Critical": "Crítico"
+    },
+    "status": {
+      "Active": "Ativo",
+      "Resolved": "Resolvido"
+    },
+    "actions": {
+      "resolve": "Resolver Incidente"
+    },
+    "confirmResolve": "Tem certeza que deseja resolver este incidente? Isso definirá a hora de término para agora.",
+    "resolve": {
+      "title": "Resolver Incidente",
+      "description": "Por favor, confirme a hora de resolução deste incidente."
+    },
+    "validation": {
+      "startBeforeVve": "O incidente não pode começar antes da chegada real da EVE mais antiga",
+      "endAfterVve": "O incidente não pode terminar após a partida real da EVE mais recente",
+      "endBeforeStart": "A hora de término não pode ser anterior à hora de início"
+    }
+  },
+  "complementaryTaskCategory": {
+    "title": "Categorias de Tarefas Complementares",
+    "description": "Gerir categorias para atividades não relacionadas a carga durante visitas de embarcações.",
+    "create": "Adicionar Categoria",
+    "confirmDelete": "Tem certeza que deseja eliminar esta categoria?",
+    "results": "A mostrar {{count}} categoria(s)",
+    "noRecords": "Nenhuma categoria encontrada.",
+    "searchPlaceholder": "Pesquisar por código, nome ou descrição...",
+    "dialog": {
+      "createTitle": "Nova Categoria",
+      "createDescription": "Criar uma nova categoria de tarefa complementar.",
+      "editTitle": "Editar Categoria",
+      "editDescription": "Atualizar os detalhes da categoria de tarefa complementar."
+    },
+    "sections": {
+      "basic": "Informações Básicas",
+      "operational": "Detalhes Operacionais",
+      "status": "Estado"
+    },
+    "fields": {
+      "code": "Código",
+      "name": "Nome",
+      "namePlaceholder": "ex: Verificação de Segurança, Manutenção do Casco",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Breve descrição do tipo de tarefa ou contexto...",
+      "categoryType": "Tipo de Categoria",
+      "defaultDuration": "Duração Padrão (minutos)",
+      "expectedImpact": "Impacto Esperado",
+      "expectedImpactPlaceholder": "ex: tipicamente 1h de atraso",
+      "isActive": "Ativo",
+      "isActiveDescription": "Categorias inativas não estarão disponíveis para seleção."
+    },
+    "table": {
+      "code": "Código",
+      "name": "Nome",
+      "type": "Tipo",
+      "duration": "Duração Padrão",
+      "impact": "Impacto Esperado",
+      "status": "Estado"
+    },
+    "filter": {
+      "categoryType": "Tipo de Categoria",
+      "status": "Estado"
+    },
+    "type": {
+      "SafetyAndSecurity": "Segurança e Proteção",
+      "Maintenance": "Manutenção",
+      "CleaningAndHousekeeping": "Limpeza e Conservação",
+      "Other": "Outro"
+    },
+    "validation": {
+      "codeFormat": "O código deve seguir o padrão CTC seguido de 3 dígitos (ex: CTC001)",
+      "durationPositive": "A duração deve ser um número positivo"
+    },
+    "toast": {
+      "createSuccess": "✅ Categoria Criada",
+      "createSuccessDesc": "A categoria de tarefa complementar foi criada com sucesso.",
+      "updateSuccess": "✅ Categoria Atualizada",
+      "updateSuccessDesc": "A categoria de tarefa complementar foi atualizada com sucesso.",
+      "deleteSuccess": "✅ Categoria Eliminada",
+      "deleteSuccessDesc": "A categoria de tarefa complementar foi eliminada com sucesso."
+    }
+  },
+  "dashboard": {
+    "quickAccess": "Acesso Rápido",
+    "stats": "Estatísticas",
+    "activeVessels": "Embarcações Ativas",
+    "availableDocks": "Docas Disponíveis",
+    "warehouses": "Armazéns",
+    "port3dPreview": "Visualização 3D do Porto",
+    "port3dSubtitle": "Vista 3D interativa do porto",
+    "viewFullscreen": "Abrir em ecrã completo"
+  },
+  "port3d": {
+    "description": "Visualização 3D interativa do terminal portuário com docas, armazéns e embarcações",
+    "overview": {
+      "title": "Visão Geral do Porto",
+      "docks": "Docas",
+      "dock": "Doca",
+      "storageAreas": "Áreas de Armazenamento",
+      "storageArea": "Área de Armazenamento",
+      "resources": "Recursos",
+      "activeVessels": "Embarcações Ativas"
+    },
+    "controls": {
+      "rotate": "Clique direito para rodar",
+      "zoom": "Scroll para zoom",
+      "click": "Clique nos elementos para info",
+      "info": "Pressione 'I' para informações"
+    },
+    "vessel": {
+      "title": "Visita de Embarcação #{{id}}",
+      "imo": "IMO",
+      "dock": "Doca",
+      "arrival": "Chegada",
+      "departure": "Partida",
+      "crew": "Tripulação",
+      "crewMembers": "{{count}} membro",
+      "crewMembers_other": "{{count}} membros",
+      "cargo": "Cargas",
+      "cargoManifests": "{{count}} manifesto",
+      "cargoManifests_other": "{{count}} manifestos",
+      "cargoOperations": "{{count}} operação de carga",
+      "cargoOperations_other": "{{count}} operações de carga",
+      "status": {
+        "Approved": "Aprovada",
+        "Pending": "Pendente",
+        "Rejected": "Rejeitada"
+      },
+      "operationalStatus": {
+        "Waiting": "Em Espera",
+        "Loading": "A Carregar",
+        "Unloading": "A Descarregar",
+        "Completed": "Concluído"
+      },
+      "operationalStatusTooltip": {
+        "Waiting": "Embarcação está à espera do início das operações",
+        "Loading": "Embarcação está ativamente a carregar carga",
+        "Unloading": "Embarcação está ativamente a descarregar carga",
+        "Completed": "Todas as operações concluídas"
+      },
+      "statusLegend": {
+        "title": "Legenda do Estado da Embarcação",
+        "orange": "Laranja - À espera de operações",
+        "green": "Verde - A carregar carga",
+        "blue": "Azul - A descarregar carga",
+        "gray": "Cinzento - Operações concluídas"
+      }
+    },
+    "dock": {
+      "status": "Estado: {{status}}",
+      "stsCranes": "Gruas STS",
+      "count": "{{count}} Grua STS",
+      "count_other": "{{count}} Gruas STS",
+      "operations": "{{cranes}} grua(s) operacional(is)",
+      "description": "Instalação de atracação para embarcações",
+      "stsCranesCount": "{{count}} Grua(s) STS"
+    },
+    "storageArea": {
+      "occupancy": "Ocupação: {{load}}/{{capacity}} {{unit}}",
+      "utilization": "{{percent}}% utilização",
+      "description": "Instalação de armazenamento para manuseio de carga",
+      "status": {
+        "full": "Quase Cheio",
+        "high": "Ocupação Alta",
+        "medium": "Ocupação Média",
+        "low": "Ocupação Baixa"
+      }
+    },
+    "stsCrane": {
+      "title": "Grua STS {{index}}",
+      "subtitle": "Grua Ship-to-Shore",
+      "details": "Grua Ship-to-Shore Operacional"
+    },
+    "selection": {
+      "selected": "Selecionado"
+    },
+    "infoOverlay": {
+      "title": "Informação do Elemento",
+      "restricted": "Dados Restritos",
+      "status": "Estado",
+      "eta": "ETA",
+      "etd": "ETD",
+      "operations": "Operações",
+      "hint": "Pressione 'I' para alternar este painel",
+      "clickHint": "Clique noutro lugar para fechar",
+      "noSelection": "Selecione um elemento para ver informações detalhadas"
+    },
+    "loading": "A carregar vista 3D do porto..."
+  },
+  "forbidden": {
+    "title": "Acesso negado",
+    "message": "Não tem permissão para ver esta página.",
+    "home": "Voltar ao painel"
+  },
+  "language": {
+    "select_label": "Selecionar idioma",
+    "en": "Inglês",
+    "pt": "Português"
+  },
+  "vesselRecord": {
+    "title": "Gestão de Registos de Embarcações",
+    "description": "Monitorizar e gerir todas as operações de registos de embarcações",
+    "add": "Registar Embarcação",
+    "searchPlaceholder": "Pesquisar por número IMO, nome ou operador...",
+    "noRecords": "Nenhum registo de embarcação encontrado",
+    "editTitle": "Editar Registo de Embarcação",
+    "createTitle": "Criar Registo de Embarcação",
+    "editDescription": "Atualizar detalhes do registo de embarcação",
+    "createDescription": "Introduza os detalhes para registar um novo registo de embarcação",
+    "selectTypePlaceholder": "Selecione um Tipo de Embarcação",
+    "searchTypePlaceholder": "Pesquisar por Id, nome ou descrição...",
+    "loadingTypes": "A carregar tipos...",
+    "fields": {
+      "imo": "Número IMO (6 dígitos)",
+      "name": "Nome",
+      "owner": "Proprietário da Embarcação",
+      "operator": "Operador da Embarcação",
+      "length": "Comprimento (m)",
+      "beam": "Boca (m)",
+      "draft": "Calado (m)",
+      "type": "Tipo de Embarcação"
+    },
+    "table": {
+      "imo": "Número IMO",
+      "name": "Nome",
+      "owner": "Proprietário",
+      "operator": "Operador",
+      "length": "Comprimento (m)",
+      "beam": "Boca (m)",
+      "draft": "Calado (m)",
+      "type": "Tipo"
+    },
+    "placeholders": {
+      "imo": "ex. 123456",
+      "name": "Insira o nome da embarcação",
+      "owner": "Insira o proprietário",
+      "operator": "Insira o operador",
+      "length": "Comprimento em metros",
+      "beam": "Boca em metros",
+      "draft": "Calado em metros"
+    },
+    "legends": {
+      "dimensions": "Dimensões"
+    }
+  },
+  "vesselType": {
+    "title": "Gestão de Tipos de Embarcações",
+    "description": "Monitorizar e gerir todas as operações de tipos de embarcações",
+    "add": "Registar Tipo de Embarcação",
+    "searchPlaceholder": "Pesquisar por nome ou descrição...",
+    "create": "Criar Tipo",
+    "createTitle": "Criar Tipo de Embarcações",
+    "editTitle": "Editar Tipo de Embarcações",
+    "createDescription": "Introduza detalhes para registar um novo tipo de embarcação",
+    "editDescription": "Atualizar detalhes do tipo de embarcação",
+    "fields": {
+      "name": "Nome",
+      "description": "Descrição",
+      "length": "Comprimento (m)",
+      "beam": "Boca (m)",
+      "draft": "Calado (m)",
+      "rows": "Número de Filas",
+      "bays": "Número de Baías",
+      "tiers": "Altura",
+      "capacity": "Capacidade (TEU)"
+    },
+    "noRecords": "Nenhum tipo de embarcação encontrado",
+    "table": {
+      "name": "Nome",
+      "description": "Descrição",
+      "capacity": "Capacidade (TEU)",
+      "length": "Comprimento (m)",
+      "beam": "Boca (m)",
+      "draft": "Calado (m)",
+      "configuration": "Configuração"
+    },
+    "placeholders": {
+      "name": "Insira o nome do tipo",
+      "description": "Insira uma breve descrição",
+      "length": "Comprimento em metros",
+      "beam": "Boca em metros",
+      "draft": "Calado em metros",
+      "rows": "ex. 10",
+      "bays": "ex. 20",
+      "tiers": "ex. 5",
+      "capacity": "Capacidade em TEU"
+    },
+    "legends": {
+      "dimensions": "Dimensões",
+      "cargoConfiguration": "Configuração de Carga"
+    }
+  },
+  "vesselVisit": {
+    "title": "Gestão de Visitas de Embarcações",
+    "description": "Monitorizar e gerir todas as operações de visitas de embarcações",
+    "add": "Registar Visita de Embarcação",
+    "searchPlaceholder": "Pesquisar por nome da embarcação ou IMO...",
+    "noRecords": "Nenhuma visita de embarcação encontrada",
+    "editTitle": "Editar Visita de Embarcação",
+    "createTitle": "Registar Visita de Embarcação",
+    "editDescription": "Atualizar detalhes da visita de embarcação",
+    "createDescription": "Introduza os detalhes para registar uma nova visita de embarcação",
+    "fields": {
+      "vessel": "Embarcação",
+      "port": "Porto",
+      "arrivalDate": "Data de Chegada",
+      "departureDate": "Data de Partida",
+      "status": "Estado",
+      "berth": "Cais"
+    },
+    "table": {
+      "vessel": "Embarcação",
+      "imo": "Número IMO",
+      "eta": "ETA",
+      "etd": "ETD",
+      "status": "Estado",
+      "actions": "Ações"
+    },
+    "status": {
+      "SCHEDULED": "Agendada",
+      "ARRIVED": "Chegou",
+      "DEPARTED": "Partiu",
+      "CANCELLED": "Cancelada",
+      "COMPLETED": "Concluída",
+      "IN_PROGRESS": "Em Progresso",
+      "PENDING": "Pendente"
+    },
+    "actions": {
+      "manageCrew": "Gerir Tripulação",
+      "manageManifests": "Gerir Manifestos",
+      "submit": "Submeter para Revisão",
+      "review": "Rever Visita"
+    },
+    "dialogs": {
+      "crewTitle": "Gerir Membros da Tripulação",
+      "crewDescription": "Adicionar ou remover membros da tripulação para esta visita",
+      "manifestTitle": "Gerir Manifestos de Carga",
+      "manifestDescription": "Carregar e gerir manifestos de carga",
+      "decisionTitle": "Rever Visita de Embarcação",
+      "decisionDescription": "Aprovar ou rejeitar esta visita de embarcação"
+    }
+  },
+  "resource": {
+    "title": "Gestão de Recursos",
+    "description": "Gerir recursos e equipamentos do porto",
+    "add": "Adicionar Recurso",
+    "searchPlaceholder": "Pesquisar por nome ou tipo...",
+    "noRecords": "Nenhum recurso encontrado",
+    "editTitle": "Editar Recurso",
+    "createTitle": "Adicionar Novo Recurso",
+    "editDescription": "Atualizar detalhes do recurso",
+    "createDescription": "Introduza os detalhes para o novo recurso",
+    "fields": {
+      "name": "Nome",
+      "type": "Tipo",
+      "status": "Estado",
+      "capacity": "Capacidade",
+      "location": "Localização"
+    },
+    "table": {
+      "name": "Nome",
+      "type": "Tipo",
+      "status": "Estado",
+      "capacity": "Capacidade",
+      "location": "Localização",
+      "actions": "Ações"
+    },
+    "status": {
+      "AVAILABLE": "Disponível",
+      "IN_USE": "Em Uso",
+      "MAINTENANCE": "Manutenção",
+      "DECOMMISSIONED": "Desativado"
+    },
+    "types": {
+      "CRANE": "Grua",
+      "FORKLIFT": "Empilhadora",
+      "TRUCK": "Camião",
+      "TUG": "Rebocador",
+      "PILOT_BOAT": "Barco Piloto"
+    }
+  },
+  "qualification": {
+    "title": "Gestão de Qualificações",
+    "description": "Monitorizar e gerir todas as operações de qualificações",
+    "add": "Registar Qualificação",
+    "searchPlaceholder": "Pesquisar por código ou nome...",
+    "noRecords": "Nenhuma qualificação encontrada",
+    "form": {
+      "createTitle": "Criar Qualificação",
+      "editTitle": "Editar Qualificação",
+      "createDescription": "Introduza detalhes para registar uma nova qualificação",
+      "editDescription": "Atualizar detalhes da qualificação",
+      "fields": {
+        "code": "Código",
+        "name": "Nome"
+      }
+    },
+    "table": {
+      "name": "Nome",
+      "code": "Código",
+      "createdAt": "Criado Em",
+      "updatedAt": "Atualizado Em"
+    }
+  },
+  "storageArea": {
+    "title": "Gestão de Áreas de Armazenamento",
+    "description": "Monitorizar e gerir todas as operações de áreas de armazenamento",
+    "add": "Registar Área de Armazenamento",
+    "searchPlaceholder": "Pesquisar por tipo ou localização...",
+    "noRecords": "Nenhuma área de armazenamento encontrada",
+    "form": {
+      "createTitle": "Criar Área de Armazenamento",
+      "editTitle": "Editar Área de Armazenamento",
+      "createDescription": "Introduza detalhes para registar uma nova área de armazenamento",
+      "editDescription": "Atualizar detalhes da área de armazenamento",
+      "sections": {
+        "basicInfo": "Informação Básica",
+        "capacity": "Capacidade",
+        "dockAssociation": "Associação de Docas"
+      },
+      "fields": {
+        "type": "Tipo de Área de Armazenamento",
+        "location": "Localização",
+        "maxCapacity": "Capacidade Máxima (TEU)",
+        "currentOccupancy": "Ocupação Atual (TEU)",
+        "servesAllDocks": "Serve Todas as Docas",
+        "associatedDocksDistances": "Docas Associadas e Distâncias",
+        "distance": "Distância (m)",
+        "3dPlacement": "Posicionamento 3D"
+      },
+      "buttons": {
+        "placeIn3D": "Posicionar na Vista 3D"
+      },
+      "typeOptions": {
+        "yard": "Pátio",
+        "warehouse": "Armazém"
+      },
+      "placeholders": {
+        "location": "Insira a localização da área de armazenamento"
+      },
+      "descriptions": {
+        "servesAllDocks": "Se ativado, esta área de armazenamento pode servir todas as docas do porto",
+        "placedAt": "Posicionado em",
+        "notPlaced": "Ainda não posicionado na vista 3D"
+      },
+      "loadingDocks": "A carregar docas...",
+      "allDocksSelected": "Todas as docas selecionadas",
+      "selectDocks": "Selecionar docas associadas",
+      "searchDocksPlaceholder": "Pesquisar docas...",
+      "noDocksFound": "Nenhuma doca encontrada."
+    },
+    "table": {
+      "type": "Tipo",
+      "location": "Localização",
+      "maxCapacity": "Capacidade Máxima (TEU)",
+      "currentOccupancy": "Ocupação Atual (TEU)",
+      "occupancyRate": "Taxa de Ocupação",
+      "servesAllDocks": "Serve Todas as Docas",
+      "associatedDocks": "Docas Associadas",
+      "allDocks": "Todas as Docas"
+    }
+  },
+  "staffMember": {
+    "title": "Gestão de Membros da Equipa",
+    "description": "Monitorizar e gerir todas as operações dos membros da equipa",
+    "add": "Registar Membro da Equipa",
+    "searchPlaceholder": "Pesquisar por id, nome, estado e qualificações...",
+    "noRecords": "Nenhum membro da equipa encontrado",
+    "form": {
+      "createTitle": "Criar Membro da Equipa",
+      "editTitle": "Editar Membro da Equipa",
+      "createDescription": "Introduza detalhes para registar um novo membro da equipa",
+      "editDescription": "Atualizar detalhes do membro da equipa",
+      "sections": {
+        "generalInfo": "Informação Geral",
+        "workingTime": "Horário de Trabalho",
+        "qualifications": "Qualificações"
+      },
+      "fields": {
+        "id": "Número Mecanográfico (ID)",
+        "shortName": "Nome Curto",
+        "email": "Email",
+        "phone": "Número de Telefone",
+        "daysOfWeek": "Dias da Semana",
+        "startHour": "Hora de Início",
+        "endHour": "Hora de Fim"
+      },
+      "daysShort": {
+        "0": "Domingo",
+        "1": "Segunda",
+        "2": "Terça",
+        "3": "Quarta",
+        "4": "Quinta",
+        "5": "Sexta",
+        "6": "Sábado"
+      },
+      "loadingQualifications": "A carregar qualificações...",
+      "noQualificationsAvailable": "Nenhuma qualificação disponível",
+      "selectQualification": "Selecionar uma Qualificação",
+      "searchQualificationPlaceholder": "Pesquisar por código ou nome...",
+      "noQualificationFound": "Nenhuma qualificação encontrada.",
+      "noQualificationsSelected": "Nenhuma qualificação selecionada"
+    },
+    "table": {
+      "id": "ID",
+      "shortName": "Nome Curto",
+      "email": "Email",
+      "phone": "Telefone",
+      "qualifications": "Qualificações",
+      "daysOfWeek": "Dias da Semana",
+      "workingHours": "Horário de Trabalho",
+      "status": "Estado",
+      "actions": "Ações"
+    },
+    "days": {
+      "sunday": "Domingo",
+      "monday": "Segunda",
+      "tuesday": "Terça",
+      "wednesday": "Quarta",
+      "thursday": "Quinta",
+      "friday": "Sexta",
+      "saturday": "Sábado"
+    },
+    "status": {
+      "available": "DISPONÍVEL",
+      "unavailable": "INDISPONÍVEL"
+    },
+    "actions": {
+      "activate": "Ativar",
+      "deactivate": "Desativar"
+    }
+  },
+  "scheduling": {
+    "title": "Agendamento Diário",
+    "description": "Calcular e visualizar o agendamento diário das operações dos navios",
+    "calculateButton": "Calcular Agendamento",
+    "calculating": "A calcular...",
+    "form": {
+      "targetDate": "Data Alvo",
+      "selectDate": "Selecionar data",
+      "algorithm": "Algoritmo de Agendamento",
+      "selectAlgorithm": "Selecionar um algoritmo",
+      "auto": "Automático - Seleciona automaticamente o melhor algoritmo",
+      "heuristic": "Heurístico - Encontra um bom agendamento de forma eficiente",
+      "optimal": "Ótimo - Encontra o melhor agendamento possível (mais lento)",
+      "genetic": "Genético - Explora soluções com AG para equilibrar rapidez/qualidade"
+    },
+    "status": {
+      "success": "Agendamento Calculado com Sucesso",
+      "statusLabel": "Estado do Agendamento",
+      "tasksGenerated": "Gerada {{count}} tarefa agendada",
+      "tasksGenerated_other": "Geradas {{count}} tarefas agendadas",
+      "selectionReason": "Razão da seleção"
+    },
+    "algorithm": {
+      "auto": "Seleção Automática",
+      "autoSelected": "Auto-Selecionado",
+      "optimal": "Algoritmo Ótimo",
+      "heuristic": "Algoritmo Heurístico",
+      "genetic": "Algoritmo Genético",
+      "current": "Agendamento Atual",
+      "default": "Algoritmo Padrão"
+    },
+    "mockData": {
+      "warning": "Aviso de Dados de Teste",
+      "message": "Alguns dados estão a usar valores de teste/fallback: <strong>{{sources}}</strong>",
+      "detail": "Estes recursos podem não ter dados na base de dados ou a API retornou resultados vazios."
+    },
+    "tabs": {
+      "summary": "Tabela Resumo",
+      "timeline": "Vista Cronológica"
+    },
+    "timeline": {
+      "dockLabel": "Doca",
+      "craneLabel": "Grua",
+      "tooltip": "{{vessel}} em {{dock}}\nGrua: {{crane}} | Armazenamento: {{storage}}\n{{start}} - {{end}}\nDuração: {{minutes}} minutos",
+      "noSchedules": "Sem agendamentos para mostrar. Gere um agendamento para ver a cronologia."
+    },
+    "table": {
+      "title": "Resultados do Agendamento - Tabela Resumo",
+      "vesselId": "ID do Navio",
+      "startTime": "Hora de Início",
+      "endTime": "Hora de Fim",
+      "duration": "Duração",
+      "dock": "Doca",
+      "crane": "Grua",
+      "storage": "Armazenamento",
+      "staff": "Pessoal",
+      "noTasks": "Não foram encontradas tarefas agendadas para esta data"
+    },
+    "loading": "A calcular agendamento...",
+    "error": {
+      "title": "Erro ao Calcular Agendamento",
+      "infeasible": "Agendamento Não Viável",
+      "infeasibleMessage": "O agendamento não pôde ser calculado devido a restrições:",
+      "reasons": {
+        "resources": "Recursos insuficientes (gruas, equipamento)",
+        "staff": "Falta de membros de pessoal disponíveis",
+        "conflicts": "Conflitos de agendamento de navios",
+        "capacity": "Limitações de capacidade do porto"
+      },
+      "reviewMessage": "Por favor, reveja as visitas dos navios e a disponibilidade de recursos para a data selecionada.",
+      "tryAgain": "Por favor, tente novamente mais tarde."
+    },
+    "empty": {
+      "title": "Ainda não foi calculado nenhum agendamento",
+      "description": "Selecione uma data alvo e clique em \"Calcular Agendamento\" para gerar o agendamento diário"
+    }
+  },
+  "common": {
+    "saveChanges": "Guardar alterações",
+    "cancel": "Cancelar",
+    "create": "Criar",
+    "saving": "A guardar...",
+    "na": "N/D",
+    "yes": "Sim",
+    "no": "Não",
+    "actions": "Ações",
+    "search": "Pesquisar...",
+    "filter": "Filtrar",
+    "all": "Todos",
+    "edit": "Editar",
+    "back": "Voltar",
+    "save": "Guardar",
+    "error": "Ocorreu um erro",
+    "clearFilters": "Limpar Filtros"
+  },
+  "dock": {
+    "title": "Gestão de Docas",
+    "description": "Monitorizar e gerir todas as operações de docas",
+    "add": "Registar Doca",
+    "searchPlaceholder": "Pesquisar por nome, terminal ou berço...",
+    "noRecords": "Nenhuma doca encontrada",
+    "editTitle": "Editar Doca",
+    "createTitle": "Criar Doca",
+    "editDescription": "Atualizar detalhes da doca",
+    "createDescription": "Introduza os detalhes para registar uma nova doca",
+    "sections": {
+      "location": "Localização",
+      "specifications": "Especificações",
+      "allowedVesselTypes": "Tipos de Embarcações Permitidos"
+    },
+    "fields": {
+      "name": "Nome",
+      "terminal": "Terminal",
+      "berth": "Berço",
+      "x": "Coordenada X",
+      "y": "Coordenada Y",
+      "z": "Coordenada Z",
+      "rotation": "Rotação (rad)",
+      "length": "Comprimento (m)",
+      "depth": "Profundidade (m)",
+      "maxDraft": "Calado Máximo (m)",
+      "numberOfSTSCranes": "Número de Gruas STS"
+    },
+    "table": {
+      "name": "Nome",
+      "location": "Localização",
+      "length": "Comprimento (m)",
+      "depth": "Profundidade (m)",
+      "maxDraft": "Calado Máximo (m)",
+      "numberOfSTSCranes": "Número de Gruas STS",
+      "allowedVesselTypes": "Tipos de Embarcações Permitidos"
+    },
+    "vesselTypes": {
+      "loading": "A carregar tipos de embarcações...",
+      "allSelected": "Todos os tipos de embarcações selecionados",
+      "select": "Selecionar tipos de embarcações",
+      "searchPlaceholder": "Pesquisar tipos de embarcações...",
+      "noFound": "Nenhum tipo de embarcação encontrado."
+    },
+    "placement": {
+      "title": "Posição 3D",
+      "hint": "Clique para posicionar a doca na vista 3D",
+      "positionSet": "Posição definida: X={{x}}m, Y={{y}}m, Z={{z}}m, R={{r}}°",
+      "place": "Posicionar na Vista 3D",
+      "edit": "Editar Posição",
+      "manualEntry": "Entrada manual de coordenadas"
+    }
+  },
+  "placement": {
+    "title": "Posicionar {{type}} na Vista 3D",
+    "types": {
+      "dock": "Doca",
+      "warehouse": "Armazém",
+      "yard": "Pátio de Contentores"
+    },
+    "hint": {
+      "dock": "Clique nas áreas verdes das bordas para posicionar a doca",
+      "storage": "Clique dentro da plataforma para posicionar (evitando estradas)"
+    },
+    "controls": {
+      "title": "Controlos",
+      "rotate": "Clique direito + arrastar para rodar a vista",
+      "zoom": "Scroll para zoom",
+      "place": "Clique para posicionar o objeto",
+      "delete": "Delete/Backspace para remover",
+      "rotateKey": "R para alternar o modo de rotação"
+    },
+    "position": "Posição",
+    "rotation": "Rotação",
+    "legend": "Legenda",
+    "legend.dockZone": "Zona de posicionamento de docas",
+    "legend.platform": "Plataforma do porto",
+    "legend.roads": "Estradas (zona sem construção)",
+    "restart": "Reiniciar Posicionamento",
+    "confirm": "Confirmar Posição"
+  },
+  "vve": {
+    "title": "Execuções de Visitas de Embarcações",
+    "create": "Criar VVE",
+    "edit": "Editar VVE",
+    "selectVvn": "Selecionar Notificação de Visita",
+    "noApprovedVvns": "Nenhuma visita de embarcação aprovada disponível para execução.",
+    "noRecords": "Nenhuma execução de visita encontrada.",
+    "resultsCount": "{{count}} resultado(s) encontrado(s)",
+    "filtering": "A aplicar filtros...",
+    "filterByVessel": "Filtrar por embarcação (IMO)",
+    "fromDate": "Data início",
+    "toDate": "Data fim",
+    "tableView": "Tabela",
+    "timelineView": "Cronologia",
+    "timeTracking": "Registo de Tempos",
+    "timeTrackingHelp": "Registe os tempos à medida que os eventos ocorrem: chegada → atracação → desatracação → partida",
+    "dockDiscrepancy": "Discrepância na Atribuição de Doca Detetada",
+    "dockDifferentFromPlanned": "Aviso: Diferente da doca planeada {{planned}}. Criará nota de discrepância.",
+    "results": "A mostrar {{count}} execução(ões) de visita",
+    "fields": {
+      "id": "ID VVE",
+      "vvnId": "Referência VVN",
+      "vesselIdentifier": "Embarcação (IMO)",
+      "actualArrivalTime": "Chegada Real",
+      "berthingTime": "Hora de Atracação",
+      "berthingTimeHelp": "Quando a embarcação atracou na doca",
+      "unberthingTime": "Hora de Desatracação",
+      "actualDepartureTime": "Partida Real",
+      "estimatedArrival": "Chegada Estimada",
+      "estimatedDeparture": "Partida Estimada",
+      "assignedDockId": "Doca Atribuída",
+      "actualUsedDockId": "Doca Realmente Usada",
+      "actualUsedDockIdHelp": "Doca realmente usada durante a atracação",
+      "selectDock": "Selecionar uma doca...",
+      "noDock": "Sem doca atribuída",
+      "dock": "Doca",
+      "status": "Estado",
+      "createdBy": "Criado Por",
+      "createdAt": "Criado Em",
+      "notes": "Notas"
+    },
+    "status": {
+      "InProgress": "Em Progresso",
+      "Completed": "Concluído",
+      "Cancelled": "Cancelado"
+    },
+    "metrics": {
+      "turnaround": "Rotação",
+      "turnaroundTooltip": "Tempo total da chegada à partida",
+      "waitingForBerthing": "Espera",
+      "waitingForBerthingTooltip": "Tempo de espera para atracação (chegada até atracação)",
+      "berthOccupancy": "Tempo Cais",
+      "berthOccupancyTooltip": "Tempo de ocupação do cais (atracação até desatracação)",
+      "arrivalDelay": "Δ Chegada",
+      "departureDelay": "Δ Partida",
+      "arrival": "Chegada",
+      "departure": "Partida",
+      "onTime": "No horário",
+      "arrivedLate": "Chegou atrasado",
+      "arrivedEarly": "Chegou adiantado",
+      "departedLate": "Partiu atrasado",
+      "departedEarly": "Partiu adiantado",
+      "arrivedLateBy": "Chegou atrasado {{time}}",
+      "arrivedEarlyBy": "Chegou adiantado {{time}}",
+      "departedLateBy": "Partiu atrasado {{time}}",
+      "departedEarlyBy": "Partiu adiantado {{time}}"
+    }
+  },
+  "operationPlan": {
+    "title": "Planos de Operação",
+    "description": "Pesquisar e rever planos de operação agendados para visitas de embarcações",
+    "noRecords": "Nenhum plano de operação encontrado",
+    "results": "A mostrar {{count}} plano(s) de operação",
+    "filters": {
+      "title": "Filtros",
+      "startDate": "Data de Início",
+      "endDate": "Data de Fim",
+      "vessel": "Embarcação",
+      "vesselPlaceholder": "Pesquisar por ID da embarcação...",
+      "status": "Estado",
+      "clear": "Limpar"
+    },
+    "table": {
+      "targetDate": "Data Alvo",
+      "vessels": "Embarcações",
+      "docks": "Docas",
+      "timeWindow": "Janela de Tempo",
+      "status": "Estado",
+      "algorithm": "Algoritmo",
+      "tasks": "Tarefas"
+    },
+    "status": {
+      "Draft": "Rascunho",
+      "Approved": "Aprovado",
+      "InProgress": "Em Progresso",
+      "Completed": "Concluído",
+      "Cancelled": "Cancelado"
+    },
+    "details": {
+      "createdBy": "Criado Por",
+      "createdAt": "Criado Em",
+      "notes": "Notas"
+    },
+    "task": {
+      "sequence": "#",
+      "vessel": "Embarcação",
+      "operation": "Operação",
+      "location": "Localização",
+      "timeWindow": "Janela de Tempo",
+      "resources": "Recursos"
+    },
+    "detailsDialog": {
+      "title": "Detalhes do Plano de Operação"
+    },
+    "noTasks": "Nenhuma tarefa neste plano",
+    "tabs": {
+      "tasks": "Tarefas",
+      "history": "Histórico de Alterações",
+      "existing": "Planos Existentes",
+      "missing": "Planos em Falta"
+    },
+    "edit": {
+      "taskTitle": "Editar Tarefa",
+      "startTime": "Hora de Início",
+      "endTime": "Hora de Fim",
+      "timeWindow": "Janela de Tempo",
+      "location": "Localização / Doca",
+      "selectDock": "Selecionar uma doca",
+      "resources": "Recursos Atribuídos",
+      "addCrane": "Adicionar Grua",
+      "selectCrane": "Selecionar uma grua",
+      "addTruck": "Adicionar Camião",
+      "selectTruck": "Selecionar um camião",
+      "addOther": "Adicionar Outro Equipamento",
+      "selectEquipment": "Selecionar equipamento",
+      "remarks": "Observações",
+      "remarksPlaceholder": "Notas opcionais sobre esta tarefa...",
+      "changeReason": "Motivo da Alteração",
+      "changeReasonPlaceholder": "ex. Avaria da grua, ajuste de horário...",
+      "changeReasonHelp": "Este será registado no histórico de alterações para fins de auditoria.",
+      "conflictTitle": "Conflitos de Recursos Detetados",
+      "success": "Plano de operação atualizado com sucesso",
+      "error": "Falha ao atualizar plano de operação",
+      "taskSuccess": "Tarefa atualizada com sucesso",
+      "taskError": "Falha ao atualizar tarefa"
+    },
+    "history": {
+      "date": "Data",
+      "user": "Utilizador",
+      "changes": "Alterações",
+      "reason": "Motivo",
+      "empty": "Ainda não foram feitas alterações a este plano"
+    },
+    "metrics": {
+      "turnaround": "Rotação",
+      "turnaroundTooltip": "Tempo total da chegada à partida",
+      "waitingForBerthing": "Espera",
+      "waitingForBerthingTooltip": "Tempo de espera para atracação (chegada até atracação)",
+      "berthOccupancy": "Tempo Cais",
+      "berthOccupancyTooltip": "Tempo de ocupação do cais (atracação até desatracação)",
+      "arrivalDelay": "Δ Chegada",
+      "departureDelay": "Δ Partida",
+      "arrival": "Chegada",
+      "departure": "Partida",
+      "onTime": "No horário",
+      "arrivedLate": "Chegou atrasado",
+      "arrivedEarly": "Chegou adiantado",
+      "departedLate": "Partiu atrasado",
+      "departedEarly": "Partiu adiantado",
+      "arrivedLateBy": "Chegou atrasado {{time}}",
+      "arrivedEarlyBy": "Chegou adiantado {{time}}",
+      "departedLateBy": "Partiu atrasado {{time}}",
+      "departedEarlyBy": "Partiu adiantado {{time}}"
+    },
+    "missingPlans": {
+      "title": "Planos em Falta",
+      "description": "VVNs sem Plano de Operação associado",
+      "selectDate": "Selecionar Data",
+      "selectAlgorithm": "Selecionar Algoritmo",
+      "regenerate": "Regenerar Planos",
+      "noMissing": "Todos os VVNs têm Planos de Operação",
+      "allCovered": "Todos os {{count}} VVN(s) aprovados para esta data têm planos de operação associados.",
+      "found": "Encontrados {{count}} VVN(s) sem Plano de Operação",
+      "algorithms": {
+        "auto": "Auto (Melhor)",
+        "heuristic": "Heurístico (Rápido)",
+        "genetic": "Genético (Otimizado)",
+        "optimal": "Ótimo (Exaustivo)"
+      },
+      "stats": {
+        "totalVvns": "Total de VVNs",
+        "withPlan": "Com Plano",
+        "withoutPlan": "Sem Plano"
+      },
+      "table": {
+        "vvnId": "ID VVN",
+        "vessel": "Embarcação (IMO)",
+        "arrival": "Chegada Est.",
+        "departure": "Partida Est.",
+        "dock": "Doca Atribuída",
+        "status": "Estado"
+      }
+    },
+    "regeneration": {
+      "confirmTitle": "Confirmar Regeneração",
+      "confirmMessage": "Isto irá substituir {{count}} plano(s) existente(s) para {{date}}. Esta ação não pode ser desfeita.",
+      "warning": "⚠️ Todos os planos existentes para este dia serão substituídos",
+      "regenerating": "A regenerar...",
+      "confirmButton": "Sim, Regenerar",
+      "success": "Regenerados com sucesso {{count}} plano(s)",
+      "metadata": {
+        "algorithm": "Algoritmo Utilizado",
+        "regeneratedBy": "Regenerado Por",
+        "regeneratedAt": "Regenerado Em",
+        "overwrittenCount": "Planos Substituídos"
+      },
+      "details": {
+        "date": "Data",
+        "algorithm": "Algoritmo",
+        "existingPlans": "Planos Existentes"
+      }
+    }
+  }
+}
